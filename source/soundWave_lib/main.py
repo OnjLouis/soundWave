@@ -178,7 +178,28 @@ def _resolve_synth_id(requested: str):
 
 def _get_synth_instance(name: str):
     try:
-        return _create_synth_instance(name)
+        synth = _create_synth_instance(name)
+        if synth is None:
+            return None
+        if synth is synthDriverHandler.getSynth():
+            log.error('soundWave: refused to use the live synth as a temporary driver.')
+            return None
+        # NVDA saves settings both through its config hook and on driver
+        # termination. Neither path should persist this instance's settings.
+        try:
+            unregister = getattr(synth, "_unregisterConfigSaveAction", None)
+            if callable(unregister):
+                unregister()
+            if callable(getattr(synth, "saveSettings", None)):
+                synth.saveSettings = lambda: None
+        except Exception:
+            log.error('soundWave: could not detach temporary synth settings.', exc_info=True)
+            try:
+                synth.terminate()
+            except Exception:
+                log.debug('soundWave: could not terminate rejected temporary synth.', exc_info=True)
+            return None
+        return synth
     finally:
         _restore_active_synth_context()
 

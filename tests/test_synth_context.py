@@ -55,6 +55,42 @@ class SynthContextTests(unittest.TestCase):
         self.assert_active_controls()
         self.dictionaries.loadVoiceDict.assert_called_once_with(self.active)
 
+    def test_saving_render_preferences_cannot_save_the_temporary_driver(self):
+        saved = {}
+        def save_live():
+            saved['nvda'] = (self.active.voice, self.active.rate)
+        def save_preview():
+            saved['nvda'] = (self.temporary.voice, self.temporary.rate)
+
+        callbacks = [save_live, save_preview]
+        self.temporary._unregisterConfigSaveAction = lambda: callbacks.remove(save_preview)
+        self.handler.getSynthInstance = self.create
+        render = self.get()
+        render.rate = 10
+        saved['soundWave'] = (render.voice, render.rate)
+        for save in callbacks:
+            save()
+        self.assertEqual(saved, {'nvda': ('uk', 75), 'soundWave': ('apollo', 10)})
+        self.assert_active_controls()
+
+    def test_refuses_to_use_live_driver_instead_of_temporary_driver(self):
+        self.handler.getSynthInstance = lambda name: self.active
+        self.active._unregisterConfigSaveAction = Mock()
+        self.assertIsNone(self.get())
+        self.active._unregisterConfigSaveAction.assert_not_called()
+        self.assert_active_controls()
+
+    def test_temporary_driver_does_not_save_settings_on_termination(self):
+        persist = Mock()
+        self.temporary.saveSettings = persist
+        self.temporary._unregisterConfigSaveAction = Mock()
+        self.temporary.terminate = lambda: self.temporary.saveSettings()
+        self.handler.getSynthInstance = self.create
+        self.get().terminate()
+        persist.assert_not_called()
+        self.temporary._unregisterConfigSaveAction.assert_called_once()
+        self.assert_active_controls()
+
     def test_espeak_metadata_never_initializes_an_nvda_driver(self):
         facade = object()
         self.namespace['espeak_capture'] = types.SimpleNamespace(
