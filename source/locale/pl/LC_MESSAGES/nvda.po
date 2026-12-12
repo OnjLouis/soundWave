@@ -1,14 +1,12 @@
 # Polish translations for soundWave.
-# Copyright (C) 2026 ORGANIZATION
 # This file is distributed under the same license as the soundWave project.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: soundWave 1.2.18\n"
-"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"Report-Msgid-Bugs-To: https://github.com/OnjLouis/soundWave/issues\n"
 "POT-Creation-Date: 2026-11-03 13:26+0000\n"
-"PO-Revision-Date: 2026-07-27 22:31+0200\n"
+"PO-Revision-Date: 2026-12-12 21:22+0100\n"
 "Last-Translator: Kazimierz Parzych, DJ Graco\n"
 "Language: pl\n"
 "Language-Team: \n"
@@ -68,7 +66,7 @@ msgstr "&Pomoc"
 
 #: source/soundWave_lib/main.py:612
 msgid "Open the soundWave manual. Shortcut: Alt+H."
-msgstr "Otwórz podręcznik soundWave. Skrót: Alt+H."
+msgstr "Otwórz podręcznik soundWave. Skrót: Alt+P."
 
 #: source/soundWave_lib/main.py:711
 msgid "&Open folder"
@@ -96,7 +94,7 @@ msgstr "Wpisz lub wklej tekst"
 
 #: source/soundWave_lib/main.py:802 source/soundWave_lib/main.py:869
 msgid "Open text folder"
-msgstr "Otwórz folder z tekstem"
+msgstr "Otwórz folder z plikami tekstowymi"
 
 #: source/soundWave_lib/main.py:822
 msgid "Clipboard"
@@ -135,7 +133,7 @@ msgstr "plik"
 
 #: source/soundWave_lib/main.py:902
 msgid "The selected folder does not contain any readable text files."
-msgstr "Wybrany folder nie zawiera żadnych czytelnych plików tekstowych."
+msgstr "Wybrany folder nie zawiera plików z tekstem, które można odczytać."
 
 #: source/soundWave_lib/main.py:911
 msgid "Enter text to render:"
@@ -144,11 +142,11 @@ msgstr "Wpisz tekst do wyrenderowania:"
 #: source/soundWave_lib/main.py:926
 #, python-brace-format
 msgid "Couldn't open input dialog: {error}"
-msgstr "Nie można otworzyć okna wejściowego: {error}"
+msgstr "Nie można otworzyć okna wprowadzania tekstu: {error}"
 
 #: source/soundWave_lib/main.py:933 source/soundWave_lib/main.py:944
 msgid "Typed"
-msgstr "Wpisany"
+msgstr "Wpisany tekst"
 
 #: source/soundWave_lib/main.py:960 source/soundWave_lib/main.py:981
 #: source/soundWave_lib/main.py:1115 source/soundWave_lib/main.py:1160
@@ -195,12 +193,12 @@ msgstr ""
 
 #: source/soundWave_lib/main.py:1446
 msgid "Save audio as…"
-msgstr "Zapisz audio jako…"
+msgstr "Zapisz plik audio jako…"
 
 #: source/soundWave_lib/main.py:1486
 #, python-format
 msgid "%s requires ffmpeg on PATH. Please choose WAV."
-msgstr "%s wymaga ffmpeg w PATH. Wybierz WAV."
+msgstr "%s wymaga programu ffmpeg dostępnego w zmiennej PATH. Wybierz format WAV."
 
 #: source/soundWave_lib/main.py:1501
 msgid "Choose output format for all files:"
@@ -208,7 +206,7 @@ msgstr "Wybierz format wyjściowy dla wszystkich plików:"
 
 #: source/soundWave_lib/main.py:1551
 msgid "SoundWave could not choose a unique file for the typed text."
-msgstr "SoundWave nie mógł wybrać unikatowego pliku dla wpisanego tekstu."
+msgstr "SoundWave nie mógł wybrać wolnej nazwy pliku dla wpisanego tekstu."
 
 #: source/soundWave_lib/main.py:1615
 msgid "soundWave - Synthesizer"
@@ -224,7 +222,7 @@ msgstr "Folder &bazowy nagrań:"
 
 #: source/soundWave_lib/main.py:1692
 msgid "&Browse…"
-msgstr "&Przeglądaj…"
+msgstr "Prze&glądaj…"
 
 #: source/soundWave_lib/main.py:1700
 msgid ""
@@ -233,10 +231,10 @@ msgid ""
 "Leave blank to use Documents\\SoundWave. You can also set this in NVDA "
 "Settings, soundWave."
 msgstr ""
-"Porada: to domyślny folder zapisu renderów. Foldery wyjściowe są nazywane"
-" według szablonów SoundWave.\n"
-"Pozostaw puste, aby użyć Documents\\SoundWave. Możesz też ustawić to w "
-"ustawieniach NVDA, soundWave."
+"Porada: to domyślny folder zapisu wyrenderowanych nagrań. Nazwy folderów "
+"wyjściowych są tworzone według szablonów SoundWave.\n"
+"Pozostaw to pole puste, aby użyć Documents\\SoundWave. Możesz też zmienić"
+" ten folder w kategorii soundWave w ustawieniach NVDA."
 
 #: source/soundWave_lib/main.py:1736
 msgid "Choose record base folder"
@@ -244,12 +242,12 @@ msgstr "Wybierz folder bazowy nagrań"
 
 #: source/soundWave_lib/main.py:1796
 msgid "ffmpeg not found on PATH."
-msgstr "Nie znaleziono ffmpeg w PATH."
+msgstr "Nie znaleziono programu ffmpeg w zmiennej PATH."
 
 #: source/soundWave_lib/main.py:1810
 #, python-brace-format
 msgid "ffmpeg failed: {error}"
-msgstr "ffmpeg nie powiódł się: {error}"
+msgstr "Błąd programu ffmpeg: {error}"
 
 #: source/soundWave_lib/main.py:1810 source/soundWave_lib/main.py:1856
 #: source/soundWave_lib/synths/sapi5.py:278
@@ -271,7 +269,7 @@ msgid ""
 "Renderer produced inconsistent WAV format between chunks ({actual!r} vs "
 "{expected!r})."
 msgstr ""
-"Renderer utworzył niespójny format WAV między fragmentami ({actual!r} vs "
+"Fragmenty nagrania mają różne formaty WAV ({actual!r} zamiast "
 "{expected!r})."
 
 #: source/soundWave_lib/main.py:2037
@@ -280,7 +278,7 @@ msgstr "SoundWave jest już otwarty."
 
 #: source/soundWave_lib/main.py:2069
 msgid "SoundWave could not open the render workflow."
-msgstr "Nie udało się otworzyć procesu renderowania w SoundWave."
+msgstr "Nie udało się otworzyć okien renderowania w SoundWave."
 
 #: source/soundWave_lib/main.py:2100
 msgid "NVDA synth"
@@ -297,10 +295,10 @@ msgid ""
 "\n"
 "Please switch NVDA to Orpheus, then open soundWave again."
 msgstr ""
-"Przechwytywanie offline Orpheus wymaga, aby Orpheus był bieżącym "
-"syntezatorem NVDA.\n"
+"Aby przechwycić mowę z syntezatora Orpheus, trzeba ustawić go jako "
+"bieżący syntezator NVDA.\n"
 "\n"
-"Przełącz NVDA na Orpheus, a potem ponownie otwórz soundWave."
+"Przełącz NVDA na Orpheus, a następnie ponownie otwórz soundWave."
 
 #: source/soundWave_lib/main.py:2288
 #, python-brace-format
@@ -334,11 +332,11 @@ msgid ""
 "Please ensure at least one non-Orpheus NVDA synthesizer is available, "
 "then try again."
 msgstr ""
-"Renderowanie Orpheus wymaga tymczasowego przełączenia NVDA na syntezator "
-"zapasowy, ale przełączenie na '{fallback_synth}' nie powiodło się.\n"
+"Renderowanie za pomocą Orpheusa wymaga tymczasowego przełączenia NVDA na "
+"syntezator zapasowy. Nie udało się przełączyć na „{fallback_synth}”.\n"
 "\n"
 "Upewnij się, że dostępny jest co najmniej jeden syntezator NVDA inny niż "
-"Orpheus, a potem spróbuj ponownie."
+"Orpheus, a następnie spróbuj ponownie."
 
 #: source/soundWave_lib/main.py:2470
 msgid "Google TTS For NVDA could not be initialized for rendering."
@@ -347,8 +345,8 @@ msgstr "Nie można zainicjować Google TTS For NVDA do renderowania."
 #: source/soundWave_lib/main.py:2511
 msgid "Orpheus capture couldn't access the live Orpheus instance."
 msgstr ""
-"Przechwytywanie Orpheus nie mogło uzyskać dostępu do aktywnej instancji "
-"Orpheus."
+"Nie udało się uzyskać dostępu do aktywnej instancji syntezatora Orpheus w"
+" NVDA."
 
 #: source/soundWave_lib/main.py:2519
 msgid ""
@@ -388,11 +386,13 @@ msgstr "Anulowano."
 #: source/soundWave_lib/main.py:2652
 #, python-format
 msgid "Chunk render output was not created: %s"
-msgstr "Nie utworzono wyjścia renderowania fragmentu: %s"
+msgstr "Nie utworzono pliku audio dla fragmentu tekstu: %s"
 
 #: source/soundWave_lib/main.py:2675
 msgid "Render failed: no audio parts were produced."
-msgstr "Renderowanie nie powiodło się: nie utworzono części audio."
+msgstr ""
+"Renderowanie nie powiodło się: nie wygenerowano żadnego fragmentu "
+"nagrania."
 
 #: source/soundWave_lib/main.py:2754
 #, python-brace-format
@@ -405,9 +405,9 @@ msgid ""
 "synthesizer. You may need to switch it back manually in NVDA's "
 "Synthesizer settings."
 msgstr ""
-"Renderowanie zakończone, ale soundWave nie mógł przywrócić Orpheusa jako "
-"syntezatora na żywo. Być może trzeba przełączyć go ręcznie w ustawieniach"
-" syntezatora NVDA."
+"Renderowanie zakończono, ale soundWave nie mógł przywrócić Orpheusa jako "
+"syntezatora używanego przez NVDA do odczytu. Może być konieczne ręczne "
+"wybranie go w oknie wyboru syntezatora NVDA."
 
 #: source/soundWave_lib/main.py:2814
 msgid "Render timed out."
@@ -416,7 +416,7 @@ msgstr "Renderowanie przekroczyło limit czasu."
 #: source/soundWave_lib/main.py:2825
 #, python-format
 msgid "%d files, starting with: %s"
-msgstr "%d plików, zaczynając od: %s"
+msgstr "Liczba plików: %d; pierwszy: %s"
 
 #: source/soundWave_lib/main.py:2827
 msgid "Render complete."
@@ -435,12 +435,12 @@ msgstr "Zapisano do: {path}"
 #: source/soundWave_lib/main.py:2830
 #, python-brace-format
 msgid "Backend: {backend}"
-msgstr "Backend: {backend}"
+msgstr "Metoda renderowania: {backend}"
 
 #: source/soundWave_lib/main.py:2831
 #, python-brace-format
 msgid "Time taken: {duration}"
-msgstr "Czas: {duration}"
+msgstr "Czas renderowania: {duration}"
 
 #: source/soundWave_lib/main.py:2834
 #, python-brace-format
@@ -460,12 +460,12 @@ msgstr "Pliki audio: %d"
 #: source/soundWave_lib/main.py:2840
 #, python-brace-format
 msgid "Audio length: {duration}"
-msgstr "Długość audio: {duration}"
+msgstr "Długość nagrania: {duration}"
 
 #: source/soundWave_lib/main.py:2849
 #, python-format
 msgid "Speed: %.2fx realtime"
-msgstr "Szybkość: %.2fx czasu rzeczywistego"
+msgstr "Szybkość renderowania: %.2fx względem czasu rzeczywistego"
 
 #: source/soundWave_lib/main.py:2851
 msgid "Speed: (unknown)"
@@ -511,17 +511,17 @@ msgstr "Fragment tekstu: %d z %d (%d ukończono)"
 #: source/soundWave_lib/main.py:2972
 #, python-format
 msgid "Audio rendered: %s"
-msgstr "Wyrenderowano audio: %s"
+msgstr "Wygenerowany dźwięk: %s"
 
 #: source/soundWave_lib/main.py:2974
 #, python-format
 msgid "Conversion rate: %.2fx realtime"
-msgstr "Współczynnik konwersji: %.2fx czasu rzeczywistego"
+msgstr "Bieżąca szybkość renderowania: %.2fx względem czasu rzeczywistego"
 
 #: source/soundWave_lib/main.py:2976
 #, python-format
 msgid "Audio written: %s"
-msgstr "Zapisano audio: %s"
+msgstr "Zapisane dane audio: %s"
 
 #: source/soundWave_lib/main.py:2978
 #, python-format
@@ -530,7 +530,7 @@ msgstr "Szybkość zapisu: %s/s"
 
 #: source/soundWave_lib/main.py:2981
 msgid "Audio progress: waiting for renderer output"
-msgstr "Postęp audio: oczekiwanie na wyjście renderera"
+msgstr "Postęp audio: oczekiwanie na wygenerowanie dźwięku"
 
 #: source/soundWave_lib/main.py:2987
 #, python-format
@@ -551,13 +551,14 @@ msgid ""
 "under this folder using your naming templates. You can also change it for"
 " a single render on the first SoundWave screen."
 msgstr ""
-"Pozostaw puste, aby użyć Documents\\SoundWave. SoundWave utworzy "
-"podfolder w tym folderze, używając twoich szablonów nazw. Możesz też "
-"zmienić to dla pojedynczego renderowania na pierwszym ekranie SoundWave."
+"Pozostaw to pole puste, aby użyć Documents\\SoundWave. SoundWave utworzy "
+"w wybranym folderze podfolder według szablonów nazw. Folder zapisu możesz"
+" też zmienić przed pojedynczym renderowaniem, w pierwszym oknie "
+"SoundWave."
 
 #: source/soundWave_lib/main.py:3018
 msgid "&Browse..."
-msgstr "&Przeglądaj..."
+msgstr "Prze&glądaj…"
 
 #: source/soundWave_lib/main.py:3020
 msgid "Single render fol&der pattern:"
@@ -569,29 +570,29 @@ msgstr "Wzorzec &nazwy pojedynczego pliku:"
 
 #: source/soundWave_lib/main.py:3024
 msgid "Batch folde&r pattern:"
-msgstr "Wzorzec folde&ru wsadowego:"
+msgstr "Wzorzec nazwy folde&ru w trybie wsadowym:"
 
 #: source/soundWave_lib/main.py:3026
 msgid "Batch file &pattern:"
-msgstr "Wzorzec &pliku wsadowego:"
+msgstr "Wzorzec nazw&y pliku w trybie wsadowym:"
 
 #: source/soundWave_lib/main.py:3031
-#, no-python-format, python-format
+#, no-python-format
 msgid ""
 "Available tokens: %source%, %engine%, %voice%, and %number%. The number "
 "token is mainly for batch file names."
 msgstr ""
-"Dostępne znaczniki: %source%, %engine%, %voice%, jak również %number%. "
-"Znacznik liczby służy głównie do nazw plików wsadowych."
+"Dostępne znaczniki: %source%, %engine%, %voice% i %number%. Znacznik "
+"%number% służy głównie do numerowania plików w trybie wsadowym."
 
 #: source/soundWave_lib/main.py:3037
-#, no-python-format, python-format
+#, no-python-format
 msgid ""
 "Defaults: folders use %engine% - %voice%; single files use %source%; "
 "batch files use %number% - %source%."
 msgstr ""
-"Domyślnie: foldery używają %engine% - %voice%; pojedyncze pliki używają "
-"%source%; pliki wsadowe używają %number% - %source%."
+"Domyślne wzorce nazw: foldery — %engine% - %voice%; pojedyncze pliki — "
+"%source%; pliki w trybie wsadowym — %number% - %source%."
 
 #: source/soundWave_lib/main.py:3041
 msgid "Default output forma&t:"
@@ -602,8 +603,8 @@ msgid ""
 "MP3, FLAC, and M4A are available when ffmpeg is installed and available "
 "on PATH."
 msgstr ""
-"MP3, FLAC i M4A są dostępne, gdy ffmpeg jest zainstalowany i dostępny w "
-"PATH."
+"Formaty MP3, FLAC i M4A są dostępne, gdy program ffmpeg jest "
+"zainstalowany i dostępny w zmiennej PATH."
 
 #: source/soundWave_lib/main.py:3052
 msgid "Enable pitch post-processin&g"
@@ -630,7 +631,7 @@ msgstr "Pomijaj okno Zapisz &jako dla pojedynczego renderowania"
 
 #: source/soundWave_lib/main.py:3065
 msgid "Skip batch output format &choice"
-msgstr "Pomijaj wybór &formatu wyjściowego dla wsadu"
+msgstr "Pomijaj wybór formatu wyjściowego w trybie w&sadowym"
 
 #: source/soundWave_lib/main.py:3070
 msgid "&Open output folder when the whole render finishes"
@@ -642,7 +643,7 @@ msgstr "Automatycznie odtwarz&aj wyrenderowane audio po zakończeniu renderowani
 
 #: source/soundWave_lib/main.py:3074
 msgid "Show render &summary when rendering finishes"
-msgstr "Pokaż &podsumowanie renderowania po zakończeniu"
+msgstr "Pokazuj pods&umowanie renderowania po zakończeniu"
 
 #: source/soundWave_lib/main.py:3093
 msgid "Choose default soundWave save folder"
@@ -650,7 +651,7 @@ msgstr "Wybierz domyślny folder zapisu soundWave"
 
 #: source/soundWave_lib/main.py:3149
 msgid "Open the soundWave text-to-audio render dialog."
-msgstr "Otwórz okno renderowania tekstu do audio soundWave."
+msgstr "Otwiera okno renderowania tekstu do pliku audio w soundWave."
 
 #: source/soundWave_lib/synths/dectalk.py:43
 msgid "soundWave - DECtalk options"
@@ -755,7 +756,7 @@ msgstr "Brak dostępnych głosów Google TTS."
 
 #: source/soundWave_lib/synths/google_tts.py:180
 msgid "Audio progress: waiting for Google to deliver audio"
-msgstr "Postęp audio: oczekiwanie na dostarczenie audio przez Google"
+msgstr "Postęp audio: oczekiwanie na dźwięk z Google TTS"
 
 #: source/soundWave_lib/synths/google_tts.py:222
 msgid "Audio progress: reconnecting to Google TTS"
@@ -763,7 +764,7 @@ msgstr "Postęp audio: ponowne łączenie z Google TTS"
 
 #: source/soundWave_lib/synths/google_tts.py:228
 msgid "Google TTS bridge failed."
-msgstr "Most Google TTS nie powiódł się."
+msgstr "Błąd połączenia z Google TTS."
 
 #: source/soundWave_lib/synths/google_tts.py:230
 #, python-format
@@ -772,11 +773,11 @@ msgstr "Renderowanie Google TTS nie powiodło się: %s"
 
 #: source/soundWave_lib/synths/google_tts.py:235
 msgid "Google TTS produced no audio."
-msgstr "Google TTS nie utworzył audio."
+msgstr "Google TTS nie wygenerował dźwięku."
 
 #: source/soundWave_lib/synths/ibmeci.py:23
 msgid "Engine default"
-msgstr "Domyślny głos silnika"
+msgstr "Domyślne ustawienia silnika"
 
 #: source/soundWave_lib/synths/ibmeci.py:24
 msgid "American English"
@@ -909,7 +910,7 @@ msgstr "&Wysokość:"
 
 #: source/soundWave_lib/synths/ibmeci.py:69
 msgid "&Inflection:"
-msgstr "&Intonacja:"
+msgstr "&Modulacja:"
 
 #: source/soundWave_lib/synths/ibmeci.py:70
 msgid "V&olume:"
@@ -925,7 +926,7 @@ msgstr "Szorst&kość:"
 
 #: source/soundWave_lib/synths/ibmeci.py:73
 msgid "&Breathiness:"
-msgstr "O&ddechowość:"
+msgstr "Przyde&ch:"
 
 #: source/soundWave_lib/synths/ibmeci.py:110
 msgid "soundWave - IBM ECI options"
@@ -1042,9 +1043,9 @@ msgid ""
 "appear to be missing or failing to load; see the NVDA log for the missing"
 " WorldVoice-workspace DLLs."
 msgstr ""
-"WorldVoice nie zainicjował menedżera głosów. Wygląda na to, że jego "
-"silniki obszaru roboczego są brakujące lub nie ładują się; szczegóły o "
-"brakujących bibliotekach DLL WorldVoice-workspace są w logu NVDA."
+"WorldVoice nie zainicjował menedżera głosów. Prawdopodobnie brakuje "
+"silników w folderze WorldVoice-workspace lub nie można ich wczytać. "
+"Informacje o brakujących bibliotekach DLL znajdziesz w dzienniku NVDA."
 
 #: source/soundWave_lib/synths/nvda_capture.py:564
 msgid "Generic NVDA capture timed out."
@@ -1055,18 +1056,20 @@ msgid ""
 "Generic NVDA capture produced no audio. This synth may not use NVDA's "
 "WavePlayer path."
 msgstr ""
-"Ogólne przechwytywanie NVDA nie utworzyło audio. Ten syntezator może nie "
-"używać ścieżki WavePlayer NVDA."
+"Nie udało się przechwycić dźwięku z syntezatora NVDA. Być może ten "
+"syntezator nie korzysta z mechanizmu WavePlayer w NVDA."
 
 #: source/soundWave_lib/synths/nvda_capture.py:597
 msgid "Generic NVDA capture saw mixed audio formats between player instances."
 msgstr ""
-"Ogólne przechwytywanie NVDA wykryło mieszane formaty audio między "
-"instancjami odtwarzacza."
+"Przechwytywanie dźwięku NVDA wykryło różne formaty audio w poszczególnych"
+" instancjach odtwarzacza."
 
 #: source/soundWave_lib/synths/nvda_capture.py:627
 msgid "ctypes not available; cannot render BestSpeech."
-msgstr "ctypes niedostępne; nie można renderować BestSpeech."
+msgstr ""
+"Moduł ctypes jest niedostępny; nie można renderować mowy za pomocą "
+"BestSpeech."
 
 #: source/soundWave_lib/synths/nvda_capture.py:632
 msgid "BestSpeech addon not installed (synthDrivers.bestspeech not found)."
@@ -1084,7 +1087,9 @@ msgstr "Renderowanie BestSpeech przekroczyło limit czasu."
 
 #: source/soundWave_lib/synths/nvda_capture.py:737
 msgid "BestSpeech produced no audio (no callback data)."
-msgstr "BestSpeech nie utworzył audio (brak danych callbacka)."
+msgstr ""
+"BestSpeech nie wygenerował dźwięku (nie otrzymano danych z funkcji "
+"zwrotnej)."
 
 #: source/soundWave_lib/synths/nvda_capture.py:759
 #, python-brace-format
@@ -1102,9 +1107,10 @@ msgid ""
 "missing WorldVoice-workspace engine DLLs, so SoundWave cannot render it "
 "until WorldVoice itself loads cleanly."
 msgstr ""
-"WorldVoice nie zainicjował menedżera głosów. Log NVDA pokazuje brakujące "
-"biblioteki DLL silnika WorldVoice-workspace, więc SoundWave nie może go "
-"renderować, dopóki WorldVoice sam nie załaduje się poprawnie."
+"WorldVoice nie zainicjował menedżera głosów. Dziennik NVDA wskazuje brak "
+"bibliotek DLL silników w folderze WorldVoice-workspace. Dopóki WorldVoice"
+" nie zostanie poprawnie wczytany, SoundWave nie może renderować jego "
+"mowy."
 
 #: source/soundWave_lib/synths/nvda_capture.py:793
 msgid "&Model:"
@@ -1129,11 +1135,11 @@ msgstr "Głośn&ość:"
 
 #: source/soundWave_lib/synths/nvda_capture.py:844
 msgid "&EOS sensitivity:"
-msgstr "Czułość &EOS:"
+msgstr "Czułość wykrywania końca wypowiedzi (&EOS):"
 
 #: source/soundWave_lib/synths/nvda_capture.py:855
 msgid "&Flow steps:"
-msgstr "&Kroki przepływu:"
+msgstr "Liczba &kroków generowania:"
 
 #: source/soundWave_lib/synths/nvda_capture.py:965
 msgid "No installed Google TTS voices found"
@@ -1155,7 +1161,7 @@ msgstr "(nie znaleziono głosów)"
 
 #: source/soundWave_lib/synths/nvda_capture.py:1218
 msgid "Rate &boost (faster)"
-msgstr "Podkręcanie szybkości (&szybciej)"
+msgstr "Pod&kręcanie szybkości (szybciej)"
 
 #: source/soundWave_lib/synths/nvda_capture.py:1315
 #, python-brace-format
@@ -1177,7 +1183,9 @@ msgstr "&Szybkość (%):"
 
 #: source/soundWave_lib/synths/orpheus.py:370
 msgid "Orpheus wrapper capture is not available in this driver."
-msgstr "Przechwytywanie wrappera Orpheus jest niedostępne w tym sterowniku."
+msgstr ""
+"Przechwytywanie dźwięku przez moduł obsługi Orpheusa jest niedostępne w "
+"tym sterowniku."
 
 #: source/soundWave_lib/synths/orpheus.py:413
 #: source/soundWave_lib/synths/orpheus.py:477
@@ -1193,7 +1201,9 @@ msgstr "Renderowanie Orpheus nie powiodło się: nie przechwycono audio."
 
 #: source/soundWave_lib/synths/orpheus.py:431
 msgid "ctypes not available; cannot render with Orpheus."
-msgstr "ctypes niedostępne; nie można renderować Orpheus."
+msgstr ""
+"Moduł ctypes jest niedostępny; nie można renderować mowy za pomocą "
+"Orpheusa."
 
 #: source/soundWave_lib/synths/orpheus.py:434
 msgid "Orpheus DLL not loaded."
@@ -1215,11 +1225,13 @@ msgstr "Przechwytywanie Orpheus Classic przekroczyło limit czasu."
 
 #: source/soundWave_lib/synths/orpheus_classic.py:180
 msgid "Couldn't create Orpheus Classic for capture."
-msgstr "Nie można utworzyć Orpheus Classic do przechwytywania."
+msgstr ""
+"Nie można utworzyć instancji syntezatora Orpheus Classic do "
+"przechwytywania dźwięku."
 
 #: source/soundWave_lib/synths/orpheus_classic.py:214
 msgid "Orpheus Classic capture produced no audio."
-msgstr "Przechwytywanie Orpheus Classic nie utworzyło audio."
+msgstr "Przechwytywanie mowy z Orpheus Classic nie dostarczyło żadnego dźwięku."
 
 #: source/soundWave_lib/synths/pocket_tts.py:126
 msgid ""
@@ -1251,7 +1263,7 @@ msgstr "Pocket TTS nie miał tekstu możliwego do wypowiedzenia."
 
 #: source/soundWave_lib/synths/pocket_tts.py:232
 msgid "Pocket TTS produced no audio."
-msgstr "Pocket TTS nie utworzył audio."
+msgstr "Pocket TTS nie wygenerował dźwięku."
 
 #: source/soundWave_lib/synths/prose2000.py:31
 msgid "Prose 2000 is not installed or could not be loaded."
@@ -1260,7 +1272,9 @@ msgstr "Prose 2000 nie jest zainstalowany lub nie można go wczytać."
 #: source/soundWave_lib/synths/prose2000.py:34
 #: source/soundWave_lib/synths/prose2000.py:65
 msgid "The Prose 2000 host or firmware files are unavailable."
-msgstr "Host Prose 2000 lub pliki firmware są niedostępne."
+msgstr ""
+"Proces pomocniczy Prose 2000 lub pliki jego oprogramowania układowego są "
+"niedostępne."
 
 #: source/soundWave_lib/synths/prose2000.py:40
 msgid "There is no text to render."
@@ -1276,13 +1290,15 @@ msgstr "Prose 2000 nie wygenerował dźwięku."
 
 #: source/soundWave_lib/synths/sapi5.py:73
 msgid "comtypes not available; cannot use SAPI5 renderer."
-msgstr "comtypes niedostępne; nie można użyć renderera SAPI5."
+msgstr ""
+"Moduł comtypes jest niedostępny; nie można użyć mechanizmu renderowania "
+"SAPI5."
 
 #: source/soundWave_lib/synths/sapi5.py:201
 msgid "32-bit PowerShell was not found; cannot render 32-bit SAPI voices."
 msgstr ""
-"Nie znaleziono 32-bitowego PowerShell; nie można renderować 32-bitowych "
-"głosów SAPI."
+"Nie znaleziono 32-bitowej wersji programu PowerShell; nie można "
+"renderować mowy za pomocą 32-bitowych głosów SAPI."
 
 #: source/soundWave_lib/synths/sapi5.py:278
 #, python-format
@@ -1313,7 +1329,7 @@ msgstr "Test nie powiódł się:\n"
 #: source/soundWave_lib/synths/sonata.py:68
 #: source/soundWave_lib/synths/sonata.py:126
 msgid "Sonata or Dengjen Neural Voices is not installed."
-msgstr "Dodatek Sonata ani Dengjen Neural Voices nie jest zainstalowany."
+msgstr "Nie zainstalowano ani dodatku Sonata, ani Dengjen Neural Voices."
 
 #: source/soundWave_lib/synths/sonata.py:74
 msgid "The installed Sonata-compatible voice engine could not be loaded."
@@ -1335,7 +1351,7 @@ msgstr "Serwer gRPC zgodny z Sonata nie podał portu."
 
 #: source/soundWave_lib/synths/sonata.py:156
 msgid "Sonata LoadVoice returned no voice_id."
-msgstr "Sonata LoadVoice nie zwrócił voice_id."
+msgstr "Funkcja LoadVoice syntezatora Sonata nie zwróciła identyfikatora voice_id."
 
 #: source/soundWave_lib/synths/sonata.py:223
 #, python-format

@@ -33,16 +33,12 @@ Może eksportować dźwięk z tekstu znajdującego się w schowku, z pliku tekst
   <li>Wybierz syntezator.</li>
   <li>Opcjonalnie ustaw bazowy folder nagrań. Jest to domyślny folder zapisu renderów; soundWave tworzy w nim foldery wyjściowe według szablonów nazewnictwa.</li>
   <li>Wybierz źródło tekstu: schowek, plik tekstowy, folder plików tekstowych albo tekst wpisany lub wklejony ręcznie.</li>
-  <li>Skonfiguruj syntezator. Użyj przycisku <strong>Test</strong>, aby odsłuchać krótki podgląd wybranych ustawień.</li>
+  <li>Skonfiguruj syntezator. Użyj przycisku <strong>Testuj</strong>, aby odsłuchać krótką próbkę z wybranymi ustawieniami.</li>
   <li>Wybierz nazwę pliku wyjściowego i format.</li>
   <li>Poczekaj na zakończenie renderowania, a następnie sprawdź podsumowanie.</li>
 </ol>
 
-<p>
-W oknach renderowania soundWave naciśnij <span class="kbd">F1</span>, aby otworzyć tę instrukcję.
-W panelu soundWave w ustawieniach NVDA przejdź klawiszem Tab do przycisku Pomoc albo użyj skrótu <span class="kbd">Alt</span>+<span class="kbd">H</span>.
-Kontrolki dialogów mają skróty klawiaturowe tam, gdzie jest to praktyczne, na przykład <span class="kbd">Alt</span>+<span class="kbd">T</span> dla przycisku Test.
-</p>
+<p>W oknach renderowania soundWave naciśnij <span class="kbd">F1</span>, aby otworzyć ten podręcznik. W panelu soundWave w ustawieniach NVDA przejdź klawiszem Tab do przycisku <strong>Pomoc</strong> albo użyj <span class="kbd">Alt+P</span>. Kontrolki mają klawisze dostępu; na przykład <span class="kbd">Alt+U</span> uruchamia przycisk <strong>Testuj</strong>.</p>
 
 <h2>Wejście i wyjście</h2>
 
@@ -50,7 +46,7 @@ Kontrolki dialogów mają skróty klawiaturowe tam, gdzie jest to praktyczne, na
   <li><strong>Wejście:</strong> tekst ze schowka, plik tekstowy, folder plików tekstowych albo tekst wpisany lub wklejony ręcznie.</li>
   <li><strong>Bezpieczeństwo wpisanego tekstu:</strong> edytor ręcznego tekstu otwiera się pusty. W razie potrzeby wklej tekst ze schowka samodzielnie. Po wybraniu nazwy pliku wyjściowego soundWave zapisuje przesłany tekst jako plik tekstowy UTF-8 obok pliku audio, zanim rozpocznie renderowanie. Istniejące pliki tekstowe nie są nadpisywane, a zapisany tekst pozostaje dostępny, jeśli renderowanie się nie powiedzie.</li>
   <li><strong>Wyjście:</strong> WAV jest zawsze obsługiwany. MP3, FLAC i M4A są dostępne, gdy ffmpeg jest zainstalowany i dostępny w systemowej zmiennej PATH.</li>
-  <li><strong>Tryb wsadowy:</strong> wybranie folderu renderuje każdy czytelny plik tekstowy jako osobny plik audio w kolejności sortowania. Domyślnie renderowanie wsadowe zapisuje pliki w podfolderze syntezatora i głosu, a nazwy plików otrzymują automatyczne numery porządkowe.</li>
+  <li>Tryb wsadowy: wybranie folderu powoduje zapisanie tekstu z każdego obsługiwanego, niepustego pliku w osobnym pliku audio. Pliki są przetwarzane według nazw, bez rozróżniania wielkości liter; podfoldery są pomijane. Domyślnie nagrania trafiają do podfolderu o nazwie syntezatora i głosu, a ich nazwy zawierają numery porządkowe. Numerację można zmienić lub usunąć, modyfikując wzorzec nazw plików.</li>
   <li><strong>Długie teksty:</strong> długi tekst jest renderowany w częściach. Jeśli jeden plik WAV byłby zbyt duży, soundWave zapisuje ponumerowane pliki części.</li>
   <li><strong>Foldery i nazwy plików:</strong> soundWave może osobno nazywać foldery pojedynczego renderowania, pojedyncze pliki, foldery wsadowe i pliki wsadowe.</li>
   <li><strong>Nazwy głosów:</strong> gdy soundWave potrafi rozpoznać wybrany głos, może użyć jego nazwy w szablonach folderów lub plików, aby łatwiej rozróżniać rendery tego samego tekstu z różnymi syntezatorami lub głosami.</li>
@@ -64,13 +60,7 @@ Użyj przycisku <strong>Pokaż szczegóły</strong>, aby sprawdzić bieżący pl
 Długie czasy są pokazywane jako minuty albo godziny, a nie tylko jako liczba sekund.
 </p>
 
-<p>
-Przy długich renderach użyj przycisku <strong>Minimalizuj</strong>, skrótu <span class="kbd">Alt</span>+<span class="kbd">M</span> albo klawisza <span class="kbd">Escape</span>, aby ukryć okno postępu.
-Renderowanie będzie działać w tle, a ukryte okno nie będzie przeszkadzać na liście <span class="kbd">Alt</span>+<span class="kbd">Tab</span>.
-Naciśnij ponownie polecenie soundWave, <span class="kbd">NVDA</span>+<span class="kbd">Ctrl</span>+<span class="kbd">=</span>, aby przywrócić aktywne okno postępu.
-Renderowanie jest anulowane tylko po aktywowaniu przycisku <strong>Anuluj</strong>.
-Jeśli inne okno soundWave jest już otwarte, to samo polecenie przeniesie je na pierwszy plan zamiast otwierać kolejny proces renderowania.
-</p>
+<p>Przy długim renderowaniu możesz ukryć okno postępu przyciskiem <strong>Minimalizuj</strong>, skrótem <span class="kbd">Alt+M</span> albo klawiszem Escape. Zadanie będzie kontynuowane w tle, a okno zniknie z listy <span class="kbd">Alt+Tab</span>. Aby je przywrócić, ponownie naciśnij <span class="kbd">NVDA+Ctrl+=</span>. Renderowanie anuluje tylko przycisk <strong>Anuluj</strong>. Jeśli inne okno soundWave jest już otwarte, ten sam skrót przeniesie je na pierwszy plan, zamiast rozpoczynać kolejne zadanie.</p>
 
 <p>Podczas ogólnego przechwytywania dźwięku NVDA bieżąca mowa i dźwięki powiadomień pozostają niezależne od renderowania. Można zmienić aktywny syntezator NVDA bez zmiany syntezatora wybranego dla pliku wyjściowego.</p>
 
@@ -83,10 +73,10 @@ Otwórz ustawienia NVDA i wybierz kategorię <strong>soundWave</strong>, aby ust
 </p>
 
 <ul>
-  <li><strong>Domyślny folder zapisu:</strong> bazowy folder nagrań używany w pierwszym oknie soundWave. Pozostawienie pola pustego używa folderu <strong>Dokumenty\SoundWave</strong>, dzięki czemu wyrenderowane pliki trafiają w miejsce łatwe do odnalezienia.</li>
-  <li><strong>Nazywanie folderów i plików:</strong> osobne szablony kontrolują foldery pojedynczego renderowania, pojedyncze pliki, foldery wsadowe i pliki wsadowe. Poniższe tabele pokazują ustawienia domyślne, znaczniki i przykłady.</li>
+  <li>Domyślny folder zapisu: folder bazowy używany w pierwszym oknie soundWave. Gdy pole jest puste, dodatek używa podfolderu SoundWave w katalogu Documents w folderze użytkownika. Jeśli katalog Documents nie istnieje, tworzy podfolder SoundWave bezpośrednio w folderze użytkownika.</li>
+  <li>Nazywanie folderów i plików: osobne szablony określają nazwy folderów i plików dla pojedynczego renderowania oraz trybu wsadowego. Tabele poniżej przedstawiają ustawienia domyślne, dostępne znaczniki i przykłady.</li>
   <li><strong>Domyślny format wyjściowy:</strong> wybierz WAV albo MP3, FLAC lub M4A, gdy dostępny jest ffmpeg. Opcjonalne pola wyboru pozwalają pominąć okno Zapisz jako dla pojedynczego renderowania oraz wybór formatu dla trybu wsadowego.</li>
-  <li><strong>Końcowa zmiana wysokości dźwięku:</strong> opcjonalnie zmienia wysokość dźwięku po wyrenderowaniu audio przez syntezator. <strong>Wysokość w skali Sonic</strong> ma zakres od 0 do 100, w którym 50 nie wprowadza zmian. Niższe wartości obniżają wysokość gotowego pliku, a wyższe ją podnoszą. Pełny zakres odpowiada w przybliżeniu od -12 do +12 półtonów i wymaga ffmpeg z obsługą rubberband.</li>
+  <li>Końcowa zmiana wysokości dźwięku: zmienia wysokość już wygenerowanego nagrania. Ustawienie <strong>Wysokość w skali Sonic</strong> ma zakres od 0 do 100: 50 zachowuje oryginalną wysokość, 0 obniża ją o 12 półtonów, a 100 podnosi o 12 półtonów. Nazwa Sonic odnosi się do skali ustawienia. Przetwarzanie wykonuje filtr Rubber Band programu ffmpeg; wymagana jest wersja ffmpeg z obsługą tego filtra.</li>
   <li><strong>Po renderowaniu:</strong> wybierz, czy soundWave ma otworzyć folder wyjściowy po zakończeniu całego renderowania, odtworzyć plik audio w domyślnym odtwarzaczu albo pokazać podsumowanie renderowania. Automatyczne odtwarzanie w trybie wsadowym otwiera wyrenderowane pliki jako listę odtwarzania. Automatyczne otwieranie folderu nie otwiera ponownie folderu, który soundWave już otworzył w bieżącej sesji NVDA.</li>
 </ul>
 
@@ -115,13 +105,13 @@ Możesz usuwać znaczniki, przenosić je, dodawać własne słowa albo zmieniać
       <td>Sugerowana nazwa pliku dla pojedynczego renderowania.</td>
     </tr>
     <tr>
-      <td>Wzorzec folderu wsadowego</td>
+      <td>Wzorzec nazwy folderu w trybie wsadowym</td>
       <td><code>%engine% - %voice%</code></td>
       <td><code>Keynote Gold - Fred</code></td>
       <td>Folder wyjściowy tworzony podczas renderowania folderu plików tekstowych.</td>
     </tr>
     <tr>
-      <td>Wzorzec pliku wsadowego</td>
+      <td>Wzorzec nazwy pliku w trybie wsadowym</td>
       <td><code>%number% - %source%</code></td>
       <td><code>03 - rozdział trzeci.wav</code></td>
       <td>Nazwa każdego wyrenderowanego pliku w trybie wsadowym.</td>
@@ -139,7 +129,7 @@ Możesz usuwać znaczniki, przenosić je, dodawać własne słowa albo zmieniać
     <tr>
       <td><code>%engine% - %voice%</code></td>
       <td><code>Orpheus - Synthetic Dave</code></td>
-      <td>Grupuje wyjście według syntezatora i głosu.</td>
+      <td>Grupuje nagrania według syntezatora i głosu.</td>
     </tr>
     <tr>
       <td><code>%source% - %engine%</code></td>
@@ -172,12 +162,12 @@ Możesz usuwać znaczniki, przenosić je, dodawać własne słowa albo zmieniać
     </tr>
     <tr>
       <td><code>%voice%</code></td>
-      <td>Wybrany głos, jeśli soundWave potrafi go rozpoznać. Jeśli głos nie jest znany, ta część jest usuwana w czysty sposób.</td>
+      <td>Wybrany głos, jeśli soundWave potrafi go rozpoznać. Jeśli nazwa głosu jest niedostępna, znacznik jest pomijany, a zbędne odstępy i łączniki są usuwane.</td>
       <td><code>Synthetic Dave</code>, <code>Kirsten Two En Medium</code> albo <code>Fred</code></td>
     </tr>
     <tr>
       <td><code>%number%</code></td>
-      <td>Numer porządkowy. Renderowanie folderu dodaje go automatycznie; znacznik jest dostępny także dla własnych wzorców nazw.</td>
+      <td>Numer porządkowy pliku w trybie wsadowym. Domyślny wzorzec <code>%number%</code> - <code>%source%</code> umieszcza go na początku nazwy. Możesz przesunąć znacznik lub go usunąć.</td>
       <td><code>01</code>, <code>02</code> albo <code>03</code></td>
     </tr>
   </tbody>
@@ -190,9 +180,9 @@ Syntezatory udostępniają takie ustawienia jak głos, język, wariant, szybkoś
 Większość okien ustawień zawiera:
 </p>
 <ul>
-  <li><strong>Automatycznie odtwarzaj przy zmianie ustawień</strong>, aby automatycznie odsłuchiwać zmiany.</li>
-  <li><strong>Test</strong>, aby odtworzyć krótki przykład z bieżącymi ustawieniami.</li>
-  <li>Ustawienia trwałe zapisywane w konfiguracji NVDA.</li>
+  <li><strong>Automatycznie odtwarzaj mowę przy zmianie ustawień</strong> — umożliwia odsłuchiwanie zmian bez naciskania przycisku <strong>Testuj</strong>.</li>
+  <li><strong>Testuj</strong> — odtwarza krótką próbkę z bieżącymi ustawieniami.</li>
+  <li>Wybrane ustawienia są zapisywane w konfiguracji NVDA i przywracane przy kolejnych użyciach dodatku.</li>
 </ul>
 
 <h2>Obsługiwane syntezatory</h2>
@@ -208,11 +198,11 @@ Większość okien ustawień zawiera:
     </tr>
     <tr>
       <td><strong>googleTtsForNvda</strong></td>
-      <td>Wymaga dodatku Google TTS For NVDA oraz zainstalowanych pakietów głosów Google. Podczas renderowania soundWave bezpośrednio przechwytuje audio PCM generowane przez dodatek. Przycisk Test renderuje krótką próbkę do tymczasowego pliku WAV i ją odtwarza, omijając ścieżkę bieżącej mowy NVDA. soundWave pokazuje tylko głosy Google zainstalowane i stabilne w tej ścieżce renderowania offline, więc lista może być krótsza niż pełny katalog głosów dodatku Google.</td>
+      <td>Wymaga dodatku Google TTS For NVDA i zainstalowanych pakietów głosów Google. soundWave bezpośrednio przechwytuje generowany przez dodatek dźwięk PCM. Przycisk <strong>Testuj</strong> tworzy krótką próbkę w tymczasowym pliku WAV i ją odtwarza, bez korzystania z bieżącej mowy NVDA. Lista obejmuje tylko zainstalowane głosy obsługiwane przez ten mechanizm renderowania, dlatego może być krótsza od pełnego katalogu głosów dodatku Google.</td>
     </tr>
     <tr>
       <td><strong>Pocket TTS</strong></td>
-      <td>Wymaga dodatku Pocket TTS. soundWave renderuje w mniejszych segmentach, gdy jest to potrzebne, aby dłuższy tekst rzadziej trafiał na ograniczenia modelu. Jeśli model zgłosi znany błąd stanu transformera o zerowej długości, soundWave bezpiecznie ponawia tylko ten segment w mniejszych częściach, nie zachowując częściowego dźwięku. Okno opcji zawiera ustawienia czułości końca zdania i kroków przepływu Pocket TTS, jeśli zainstalowany syntezator je udostępnia. Kroki przepływu określają liczbę przebiegów udoskonalania modelu od 1 do 10; 10 jest domyślną wartością pełnej jakości, a niższe wartości mogą renderować szybciej, lecz mowa może być mniej stabilna.</td>
+      <td>Wymaga dodatku Pocket TTS. W razie potrzeby soundWave dzieli tekst na mniejsze fragmenty, aby mieściły się w ograniczeniach modelu. Po znanym błędzie stanu transformera o zerowej długości ponawia tylko problematyczny fragment, dzieląc go dalej i odrzucając niekompletne nagranie. Jeśli syntezator udostępnia te parametry, okno zawiera ustawienia <strong>Czułość wykrywania końca wypowiedzi (EOS)</strong> i <strong>Liczba kroków generowania</strong>. Drugie z nich, nazywane w oryginale Flow steps, określa liczbę kroków algorytmu generowania: od 1 do 10. Domyślne 10 zapewnia pełną jakość; mniejsza wartość może skrócić renderowanie kosztem stabilności mowy.</td>
     </tr>
     <tr>
       <td><strong>Supertonic</strong></td>
@@ -228,7 +218,7 @@ Większość okien ustawień zawiera:
     </tr>
     <tr>
       <td><strong>Nokia TTS</strong></td>
-      <td>Długi tekst jest wysyłany w mniejszych fragmentach odpowiednich dla emulowanego silnika. Typowe znaki inteligentnej interpunkcji i punktory są przed syntezą zamieniane na bezpieczne odpowiedniki do wymówienia.</td>
+      <td>Długi tekst jest dzielony na mniejsze fragmenty dostosowane do emulowanego silnika. Przed syntezą typograficzne znaki interpunkcyjne i punktory są zastępowane odpowiednikami obsługiwanymi przez ten silnik.</td>
     </tr>
     <tr>
       <td><strong>Loquendo TTS 7</strong></td>
@@ -236,7 +226,7 @@ Większość okien ustawień zawiera:
     </tr>
     <tr>
       <td><strong>Eloquence i IBMTTS</strong></td>
-      <td>Dostępne, gdy zainstalowany jest odpowiedni dodatek NVDA. SoundWave używa lokalizacji biblioteki skonfigurowanej w IBMTTS, także dla instalacji zewnętrznych i przenośnego NVDA. Dostępne języki, warianty i częstotliwości próbkowania są odczytywane z silnika, a nie odgadywane z nazw plików głosów. Test i renderowanie korzystają z tych samych ustawień bez zmiany bieżącej mowy NVDA.</td>
+      <td>Dostępne po zainstalowaniu odpowiedniego dodatku NVDA. SoundWave korzysta z lokalizacji biblioteki skonfigurowanej w IBMTTS, także przy bibliotekach zainstalowanych oddzielnie i w przenośnej wersji NVDA. Języki, warianty i częstotliwości próbkowania są odczytywane z silnika, a nie ustalane na podstawie nazw plików głosów. Odsłuch przyciskiem <strong>Testuj</strong> i renderowanie korzystają z tych samych ustawień, zachowując niezależność bieżącej mowy NVDA.</td>
     </tr>
     <tr>
       <td><strong>Orpheus</strong></td>
@@ -248,11 +238,11 @@ Większość okien ustawień zawiera:
     </tr>
     <tr>
       <td><strong>Prose 2000</strong></td>
-      <td>Dostępny, gdy zainstalowany jest dodatek Prose 2000. soundWave renderuje za pomocą niezależnego hosta Prose zamiast przechwytywać globalne wyjście audio NVDA. Tempo, podkręcanie szybkości i głośność są stosowane bez zmiany aktywnego syntezatora NVDA.</td>
+      <td>Wymaga dodatku Prose 2000. soundWave renderuje mowę przez osobny proces pomocniczy Prose. W nowszych wersjach dodatku stosuje natywne ustawienia tempa, wysokości i głośności syntezatora. Starsze wersje korzystają z mechanizmu zgodności, który przetwarza tempo i głośność oraz uwzględnia podkręcanie szybkości. Aktywny syntezator NVDA pozostaje bez zmian.</td>
     </tr>
     <tr>
       <td><strong>DECtalk i Keynote Gold</strong></td>
-      <td>Dostępne, gdy wymagany dodatek jest zainstalowany i możliwy do wykrycia. Keynote Gold udostępnia w oknie renderowania język, głos, szybkość, wysokość, głośność i podkręcanie szybkości. Kodowanie, częstotliwość próbkowania, obsługa liczb i ustawienia silnika właściwe dla języka pochodzą z zainstalowanego dodatku BestSpeech.</td>
+      <td>Dostępne po zainstalowaniu i wykryciu odpowiedniego dodatku. Keynote Gold udostępnia język, głos, szybkość, wysokość, głośność i podkręcanie szybkości. Kodowanie, częstotliwość próbkowania, sposób odczytywania liczb i ustawienia silnika dla danego języka pochodzą z zainstalowanego dodatku BestSpeech.</td>
     </tr>
     <tr>
       <td><strong>Inne syntezatory NVDA</strong></td>
@@ -262,20 +252,16 @@ Większość okien ustawień zawiera:
 </table>
 
 <h3>Opcje Eloquence i IBMTTS</h3>
-<p>Wybierz język w polu Głos i ustawienie w polu Wariant. Częstotliwość próbkowania zawiera wartości obsługiwane przez wybrany silnik: 8000 i 11025 Hz oraz 22050 Hz, jeśli jest dostępne. ViaVoice może używać innego modelu głosu przy 8000 Hz. Zmiana języka, wariantu lub częstotliwości wczytuje wysokość i cechy wybranego głosu; szybkość i głośność pozostają bez zmian.</p>
-<p>Szybkość używa zakresu ECI od 0 do 250. Wysokość, intonacja, głośność, rozmiar głowy, szorstkość i oddechowość mają zakres od 0 do 100. Intonacja steruje zmianami wysokości głosu, a rozmiar głowy zmienia rezonans. Page Up i Page Down zmieniają wartość o dziesięć. Poprzednie ustawienia są zapamiętywane; w przeciwnym razie SoundWave używa wartości domyślnych silnika i zapisanych w pamięci bieżących ustawień, jeśli ten sam silnik IBMTTS mówi w NVDA. Test i automatyczne odtwarzanie używają tych samych ustawień co zapisany plik audio.</p>
+<p>W polu Głos wybierz język, a w polu Wariant — zestaw ustawień głosu. Lista <strong>Częstotliwość próbkowania</strong> zawiera wartości obsługiwane przez wybrany silnik: 8000 i 11025 Hz, a także 22050 Hz, jeśli jest dostępne. Przy 8000 Hz ViaVoice może korzystać z innego modelu głosu. Zmiana języka, wariantu lub częstotliwości próbkowania wczytuje wysokość i pozostałe cechy odpowiedniego zestawu; szybkość i głośność pozostają na wybranych poziomach.</p>
+<p>Szybkość można ustawić w zakresie ECI od 0 do 250. Wysokość, modulacja, głośność, rozmiar głowy, szorstkość i przydech mają zakres od 0 do 100. Modulacja określa zakres zmian wysokości głosu, a rozmiar głowy wpływa na jego rezonans. <span class="kbd">Page Up</span> i <span class="kbd">Page Down</span> zmieniają wartość o 10. Dodatek zapamiętuje wybrane ustawienia. Przy pierwszym użyciu korzysta z wartości domyślnych silnika oraz zapamiętanych bieżących ustawień, jeśli NVDA używa tego samego silnika IBMTTS. Przycisk <strong>Testuj</strong> i automatyczny odsłuch stosują te same ustawienia co renderowanie pliku audio.</p>
 
 <h2>Podsumowanie renderowania</h2>
 
-<p>
-Po renderowaniu soundWave zgłasza syntezator, ścieżkę zapisu, czas działania, długość audio i współczynnik szybkości względem czasu rzeczywistego, jeśli jest dostępny.
-</p>
+<p>Po zakończeniu renderowania soundWave wyświetla nazwę syntezatora, ścieżkę zapisanego pliku, czas renderowania, długość nagrania oraz szybkość renderowania względem czasu rzeczywistego, jeśli da się ją obliczyć. Wartość 2x oznacza, że w sekundę pracy powstały dwie sekundy nagrania; 0,5x oznacza, że sekunda nagrania wymagała dwóch sekund pracy.</p>
 
 <h2>Aktualizacje</h2>
 
-<p>
-soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją przez Add-on Store.
-</p>
+<p>soundWave korzysta z mechanizmu aktualizacji dodatków NVDA i jest przygotowany do dystrybucji przez Sklep z dodatkami.</p>
 
 <h2>Zmiany</h2>
 
@@ -315,16 +301,16 @@ soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją prz
 
 <h3>1.2.13</h3>
 <ul>
-  <li>Naprawiono wykrywanie środowiska IBMTTS/Eloquence i uruchamianie testów głosu oraz renderowania, także usuwanie plików po błędzie w starszych wersjach Pythona. Podziękowania dla Aksela Christoffersena za <a href="https://github.com/OnjLouis/soundWave/pull/15">PR 15</a>. Zamyka zgłoszenie <a href="https://github.com/OnjLouis/soundWave/issues/14">14</a>.</li>
-  <li>Błędy wczytywania ustawień głosu są teraz wyświetlane w dostępnym oknie błędu i zapisywane ze szczegółami w dzienniku NVDA. Zamknięcie lub anulowanie okna nie powoduje fałszywego błędu.</li>
+  <li>Naprawiono wykrywanie środowiska IBMTTS/Eloquence oraz rozpoczynanie testów głosu i renderowania. Poprawiono także usuwanie plików tymczasowych przy użyciu starszych wersji środowiska Python. Podziękowania dla Aksela Christoffersena za <a href="https://github.com/OnjLouis/soundWave/pull/15">PR 15</a>. Zamknięto zgłoszenie <a href="https://github.com/OnjLouis/soundWave/issues/14">14</a>.</li>
+  <li>Błędy wczytywania ustawień głosu są teraz wyświetlane w oknie komunikatu obsługiwanym przez czytnik ekranu. Szczegóły są zapisywane w dzienniku NVDA. Zamknięcie lub anulowanie okna nie powoduje zgłoszenia błędu.</li>
   <li>Minimalna obsługiwana wersja NVDA nadal wynosi 2025.1. Te poprawki zgodności nie oznaczają pełnej obsługi starszych wersji NVDA.</li>
 </ul>
 
 <h3>1.2.12</h3>
 <ul>
   <li>Dodano odczytywanie języków i wariantów z silnika Eloquence i IBMTTS, także dla bibliotek ViaVoice z numerami wersji w nazwach plików głosów. Dotyczy zgłoszenia <a href="https://github.com/OnjLouis/soundWave/issues/14">14</a>.</li>
-  <li>Dodano częstotliwość próbkowania, wysokość i modulację głosu, głośność, rozmiar głowy, szorstkość i oddechowość. Test głosu i końcowe renderowanie używają tych samych ustawień.</li>
-  <li>Podgląd głosu i renderowanie pozostają niezależne od bieżącej mowy NVDA i czekają na kompletny dźwięk przed zapisaniem.</li>
+  <li>Dodano regulację częstotliwości próbkowania, wysokości, modulacji, głośności, rozmiaru głowy, szorstkości i przydechu. Test głosu i końcowe renderowanie korzystają z tych samych ustawień.</li>
+  <li>Odsłuchiwanie próbek i renderowanie nie zakłócają bieżącej mowy NVDA. Przed zapisaniem pliku dodatek czeka na wygenerowanie całego nagrania.</li>
 </ul>
 
 <h3>1.2.11</h3>
@@ -336,14 +322,14 @@ soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją prz
 <h3>1.2.10</h3>
 <ul>
   <li>Edytor wpisywanego tekstu otwiera się teraz pusty zamiast automatycznie wstawiać zawartość schowka.</li>
-  <li>Ręcznie wprowadzony tekst jest zapisywany przed rozpoczęciem renderowania jako bezpieczny plik tekstowy UTF-8 obok wybranego pliku audio. Zapis pozostaje dostępny także wtedy, gdy synteza lub konwersja później się nie powiedzie.</li>
+  <li>Ręcznie wprowadzony tekst jest zapisywany przed renderowaniem w pliku UTF-8 obok wybranego pliku audio. Dodatek dobiera wolną nazwę pliku i nie nadpisuje istniejących plików tekstowych. Zapisany tekst pozostaje dostępny także po błędzie syntezy lub konwersji.</li>
 </ul>
 
 <h3>1.2.9</h3>
 <ul>
   <li>Dodano bezpośrednie renderowanie Loquendo TTS 7 przez odizolowany 32-bitowy program pomocniczy bez uruchamiania ani zatrzymywania aktywnego hosta syntezatora NVDA.</li>
   <li>Zachowano wybrany głos, tempo, wysokość, głośność oraz znaczniki sterujące Loquendo w tekście, w tym ekspresyjne efekty głosowe dostępne w zgodnych głosach.</li>
-  <li>Zablokowano ogólne przechwytywanie dla nieobsługiwanych syntezatorów działających w osobnym hoście, co zapobiega niemym próbom renderowania, tworzeniu wielu tymczasowych dzienników hosta i zawieszaniu podczas jego zamykania.</li>
+  <li>Zablokowano ogólne przechwytywanie dla nieobsługiwanych syntezatorów uruchamianych przez NVDA w osobnym procesie. Zapobiega to próbom renderowania bez dźwięku, wielokrotnemu tworzeniu tymczasowych dzienników tego procesu i zawieszaniu się podczas jego zamykania.</li>
 </ul>
 
 <h3>1.2.8</h3>
@@ -356,7 +342,7 @@ soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją prz
 
 <h3>1.2.7</h3>
 <ul>
-  <li>Zapewniono bezpieczne wykrywanie opcjonalnych ustawień syntezatorów NVDA dla sterowników korzystających z mostka lub proxy. Nieobsługiwane ustawienia, takie jak Przyspieszenie mowy, nie zatrzymują już okna opcji. Zamyka zgłoszenie <a href="https://github.com/OnjLouis/soundWave/issues/12">12</a>.</li>
+  <li>Poprawiono wykrywanie opcjonalnych ustawień syntezatorów NVDA korzystających z mostka lub proxy. Nieobsługiwane parametry, na przykład <strong>Podkręcanie szybkości</strong>, nie uniemożliwiają już otwarcia okna opcji. Zamknięto zgłoszenie <a href="https://github.com/OnjLouis/soundWave/issues/12">12</a>.</li>
 </ul>
 
 <h3>1.2.6</h3>
@@ -364,7 +350,7 @@ soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją prz
   <li>Klawisz <span class="kbd">Escape</span> i przycisk zamknięcia okna postępu ukrywają teraz aktywne renderowanie zamiast je anulować. Renderowanie anuluje wyłącznie przycisk <strong>Anuluj</strong>.</li>
   <li>Naprawiono czyszczenie stanu po anulowaniu, dzięki czemu soundWave nie pozostaje błędnie oznaczony jako już otwarty.</li>
   <li>Mechanizm nadzorujący zatrzymuje teraz zadanie dopiero po pięciu minutach bez mierzalnego postępu, zamiast ograniczać całkowity czas renderowania.</li>
-  <li>Ulepszono odzyskiwanie Pocket TTS przez adaptacyjne dzielenie trudnych fragmentów modelu, aż będzie można je bezpiecznie wyrenderować.</li>
+  <li>Ulepszono odzyskiwanie działania po błędach Pocket TTS: problematyczne fragmenty tekstu są ponownie dzielone na mniejsze części i renderowane.</li>
   <li>Podczas testów wydania pomyślnie ukończono renderowanie 2990 znaków w Pocket TTS, trwające nieco ponad siedem minut.</li>
 </ul>
 
@@ -372,16 +358,16 @@ soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją prz
 <ul>
   <li>Naprawiono konflikt nazwy funkcji tłumaczenia, który uniemożliwiał otwarcie okna opcji Sonata.</li>
   <li>Zapobiegnięto nakładaniu się wielu procesów renderowania i okien podsumowania soundWave.</li>
-  <li>Polecenie soundWave przenosi teraz istniejące okno na pierwszy plan, gdy proces jest już otwarty.</li>
+  <li>Polecenie soundWave przenosi teraz istniejące okno na pierwszy plan, jeśli praca w dodatku została już rozpoczęta.</li>
   <li>Podsumowanie renderowania wraca teraz na pierwszy plan po automatycznym otwarciu folderu wyjściowego.</li>
 </ul>
 
 <h3>1.2.4</h3>
 <ul>
-  <li>Dodano wybór języka dla Keynote Gold/BestSpeech oraz ogólnych syntezatorów NVDA, które udostępniają ustawienie języka.</li>
-  <li>Dodano natywne ustawienie jakości Pocket TTS Kroki przepływu w zakresie od 1 do 10 do opcji renderowania.</li>
-  <li>Renderowanie BestSpeech korzysta teraz z własnej, świadomej języka ścieżki mowy zainstalowanego sterownika, w tym z jego kodowania, częstotliwości próbkowania, obsługi liczb i ustawień silnika.</li>
-  <li>Długie renderowanie Pocket TTS bezpiecznie odzyskuje działanie po znanym błędzie stanu transformera o zerowej długości, ponawiając tylko dotknięty segment w mniejszych częściach i nie zachowując częściowego dźwięku.</li>
+  <li>Dodano wybór języka dla Keynote Gold/BestSpeech oraz pozostałych syntezatorów NVDA udostępniających to ustawienie.</li>
+  <li>Dodano do opcji renderowania Pocket TTS ustawienie <strong>Liczba kroków generowania</strong>, sterujące jakością w zakresie od 1 do 10.</li>
+  <li>Renderowanie BestSpeech korzysta teraz z mechanizmów zainstalowanego sterownika dostosowanych do wybranego języka, w tym kodowania, częstotliwości próbkowania, sposobu odczytywania liczb i ustawień silnika.</li>
+  <li>Po znanym błędzie stanu transformera o zerowej długości Pocket TTS ponawia renderowanie tylko problematycznego fragmentu, dzieląc go na mniejsze części i odrzucając niekompletne nagranie.</li>
   <li>Zaktualizowano polski i słowacki katalog interfejsu oraz podręczniki wraz ze zmianami angielskimi.</li>
 </ul>
 
@@ -403,7 +389,7 @@ soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją prz
 <ul>
   <li>Dodano dedykowany mechanizm renderowania Prose 2000 korzystający z jego odizolowanego natywnego hosta.</li>
   <li>Testowanie głosu Prose i końcowe renderowanie uniezależniono od ogólnego przechwytywania dźwięku NVDA przez soundWave, co zapobiega konfliktom z innymi dodatkami audio.</li>
-  <li>Dodano obsługę przyspieszenia tempa Prose obok tempa i głośności w jego opcjach soundWave.</li>
+  <li>Dodano do opcji Prose ustawienie <strong>Podkręcanie szybkości</strong>, obok tempa i głośności.</li>
 </ul>
 
 <h3>1.2.0</h3>
@@ -418,37 +404,37 @@ soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją prz
 
 <h3>1.1.2</h3>
 <ul>
-  <li>Dodano dedykowaną ścieżkę przechwytywania Orpheus Classic. soundWave renderuje teraz Orpheus Classic przez normalny przepływ sterownika NVDA, jednocześnie bezpośrednio przechwytując wygenerowane audio, co zapobiega bardzo krótkiemu wyjściu, które mogło wystąpić przez ogólne przechwytywanie NVDA.</li>
-  <li>Ulepszono renderowanie Orpheus Classic wokół dłuższych pauz interpunkcyjnych, w tym linii z wykrzyknikami i dłuższych pauz we wpisach podobnych do Mastodona.</li>
+  <li>Dodano osobny mechanizm przechwytywania mowy z Orpheus Classic. Dodatek korzysta z jego zwykłego sterownika NVDA i bezpośrednio zapisuje generowany dźwięk. Zapobiega to zapisywaniu uciętych, bardzo krótkich nagrań, które mogły powstawać przy użyciu ogólnego mechanizmu przechwytywania.</li>
+  <li>Poprawiono renderowanie Orpheus Classic przy dłuższych pauzach wynikających z interpunkcji, w tym przy wykrzyknikach i pauzach we wpisach podobnych do publikowanych na Mastodonie.</li>
 </ul>
 
 <h3>1.1.1</h3>
 <ul>
-  <li>Ulepszono długie rendery googleTtsForNvda przez ponowne użycie jednej instancji mostu Google dla całego renderowania, mniejsze fragmenty specyficzne dla Google i ponawianie po odzyskiwalnych błędach mostu Chrome DevTools.</li>
+  <li>Ulepszono renderowanie długich tekstów przez googleTtsForNvda. Przez całe zadanie używana jest jedna instancja mostka Google, tekst jest dzielony na mniejsze fragmenty dostosowane do tego silnika, a po przejściowych błędach mostka Chrome DevTools podejmowane są ponowne próby.</li>
   <li>Zmieniono okno postępu tak, aby można je było zminimalizować skrótem <span class="kbd">Alt</span>+<span class="kbd">M</span>. Ponowne użycie polecenia soundWave przywraca aktywny postęp zamiast otwierać drugie okno renderowania.</li>
   <li>Ulepszono raportowanie czasu działania i długości audio, aby długie rendery były pokazywane w minutach albo godzinach, a nie tylko w sekundach.</li>
-  <li>Przywracanie ustawień głosu, wariantu, języka, tempa, wysokości i głośności po ogólnym przechwytywaniu NVDA zmniejsza ryzyko przeniesienia ustawień do bieżącej mowy NVDA.</li>
+  <li>Po ogólnym przechwytywaniu mowy NVDA przywracane są ustawienia głosu, wariantu, języka, tempa, wysokości i głośności. Ogranicza to ryzyko niezamierzonej zmiany ustawień bieżącej mowy NVDA.</li>
   <li>Zamknięto <a href="https://github.com/OnjLouis/soundWave/issues/5">#5</a>.</li>
 </ul>
 
 <h3>1.1.0</h3>
 <ul>
-  <li>Znacznie ulepszono obsługę googleTtsForNvda. SoundWave renderuje przez most Google bardziej niezawodnie, pokazuje tylko zainstalowane głosy działające przez ścieżkę renderowania offline, ponawia próbę, jeśli strona mostu nie jest gotowa, i nie przełącza po cichu na inny głos.</li>
-  <li>Ulepszono podglądy googleTtsForNvda przez renderowanie frazy testowej do tymczasowego pliku WAV przed odtworzeniem, dzięki czemu automatyczny podgląd może pozostać włączony bez używania bieżącej mowy NVDA.</li>
+  <li>Znacznie ulepszono obsługę googleTtsForNvda. Renderowanie przez mostek Google jest bardziej niezawodne. Lista obejmuje tylko zainstalowane głosy działające z tym mechanizmem renderowania. Jeśli strona mostka nie jest gotowa, dodatek ponawia próbę jeden raz; nie wybiera samoczynnie innego głosu.</li>
+  <li>Ulepszono odsłuchiwanie próbek googleTtsForNvda: tekst testowy jest najpierw renderowany do tymczasowego pliku WAV, a następnie odtwarzany. Dzięki temu automatyczny odsłuch może być włączony bez korzystania z bieżącej mowy NVDA.</li>
   <li>Ulepszono tekst postępu renderowania googleTtsForNvda podczas oczekiwania na audio od Google.</li>
   <li>Ulepszono renderowanie Pocket TTS przez pomijanie pustych wierszy i dzielenie tekstu na bezpieczniejsze segmenty dla modelu.</li>
-  <li>Dodano czułość końca zdania Pocket TTS do okna opcji syntezatora, jeśli jest dostępna.</li>
-  <li>Dodano dzielenie tekstu specyficzne dla Supertonic, aby dłuższe wejście mogło renderować się bez przekroczenia limitu rozmiaru wejścia modelu.</li>
+  <li>Dodano do opcji Pocket TTS ustawienie czułości wykrywania końca wypowiedzi (EOS), jeśli syntezator je udostępnia.</li>
+  <li>Dodano dzielenie tekstu na fragmenty dostosowane do Supertonic, aby dłuższe teksty nie przekraczały limitu wejścia modelu.</li>
   <li>Dodano wyjście FLAC i M4A, gdy ffmpeg jest zainstalowany i dostępny w systemowej zmiennej PATH.</li>
-  <li>Zmieniono wybór formatu wyjściowego tak, aby pojedyncze i wsadowe rendery pamiętały ostatnio wybrany format.</li>
+  <li>Dodatek zapamiętuje teraz ostatnio wybrany format wyjściowy zarówno dla pojedynczych nagrań, jak i dla trybu wsadowego.</li>
   <li>Dodano opcjonalne ustawienia pozwalające używać domyślnego formatu wyjściowego bez pokazywania okna Zapisz jako dla pojedynczego renderowania albo wyboru formatu wsadowego.</li>
-  <li>Zmieniono automatyczne odtwarzanie w trybie wsadowym tak, aby ukończone rendery folderu otwierały się jako lista odtwarzania, a nie odtwarzały tylko pierwszy plik.</li>
+  <li>Po zakończeniu renderowania folderu automatyczne odtwarzanie otwiera teraz listę wszystkich wygenerowanych nagrań, zamiast odtwarzać jedynie pierwszy plik.</li>
   <li>Zmieniono automatyczne otwieranie folderu wyjściowego tak, aby soundWave nie otwierał wielokrotnie tego samego folderu w jednej sesji NVDA.</li>
   <li>Dodano panel ustawień soundWave w ustawieniach NVDA dla domyślnego folderu zapisu, szablonów nazw i akcji po renderowaniu.</li>
   <li>Dodano akcje po renderowaniu: otwarcie folderu wyjściowego, odtworzenie ukończonego pliku audio i sterowanie wyświetlaniem podsumowania renderowania.</li>
   <li>Dodano przycisk Otwórz folder do podsumowania renderowania.</li>
-  <li>Dodano wejście folderu do renderowania wsadowego.</li>
-  <li>Ulepszono nazewnictwo wyjścia przez osobne szablony dla folderów pojedynczego renderowania, pojedynczych plików, folderów wsadowych i plików wsadowych.</li>
+  <li>Dodano możliwość wybrania folderu z plikami tekstowymi do renderowania wsadowego.</li>
+  <li>Dodano osobne szablony nazw folderów i plików dla pojedynczego renderowania oraz trybu wsadowego.</li>
   <li>Ulepszono sugerowane nazwy plików wyjściowych tak, aby wybrane nazwy głosów były uwzględniane w większej liczbie ścieżek renderowania.</li>
   <li>Podzielono specjalistyczną obsługę syntezatorów na osobne moduły dla SAPI5, DECtalk, BestSpeech, Sonata, Pocket TTS, googleTtsForNvda, Eloquence/IBMTTS, Orpheus i ogólnych ścieżek przechwytywania NVDA.</li>
   <li>Dodano automatyczne wykrywanie Eloquence i IBMTTS, aby renderowały przez dedykowaną ścieżkę silnika zamiast przez ogólne przechwytywanie NVDA.</li>
@@ -471,15 +457,15 @@ soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją prz
   <li>Dodano obsługę głośności dla renderowania SAPI5.</li>
   <li>Ulepszono klawiaturową regulację opcji liczbowych. Page Up i Page Down wykonują większe zmiany, a Home i End przechodzą do wartości minimalnej i maksymalnej.</li>
   <li>Zmieniono szczegóły renderowania na listę wiersz po wierszu, aby informacje o postępie były łatwiejsze do przeglądania za pomocą czytnika ekranu.</li>
-  <li>Zapamiętywanie tego, czy szczegóły renderowania są pokazane czy ukryte, między renderowaniami.</li>
+  <li>Dodatek zapamiętuje teraz między renderowaniami, czy szczegóły postępu są rozwinięte, czy ukryte.</li>
   <li>Dodano nazwy wybranych głosów do sugerowanych nazw plików wyjściowych, gdy SoundWave potrafi rozpoznać głos.</li>
   <li>Dodano dostęp do instrukcji klawiszem F1 w oknach renderowania soundWave oraz przyciski Pomoc dostępne klawiszem Tab.</li>
-  <li>Ulepszono skróty klawiaturowe w oknach dialogowych, w tym przyciski Test i kontrolki opcji syntezatora.</li>
+  <li>Ulepszono klawisze dostępu w oknach dialogowych, w tym dla przycisków <strong>Testuj</strong> i ustawień syntezatora.</li>
 </ul>
 
 <h3>1.0.1</h3>
 <ul>
-  <li>Dostosowano obsługę aktualizacji do dystrybucji przez NVDA Add-on Store.</li>
+  <li>Dostosowano obsługę aktualizacji do dystrybucji przez Sklep z dodatkami NVDA.</li>
 </ul>
 
 <h3>1.0.0</h3>
@@ -490,10 +476,10 @@ soundWave używa kanału aktualizacji dodatków NVDA zgodnego z dystrybucją prz
 <h2>Rozwiązywanie problemów</h2>
 
 <ul>
-  <li><strong>Nie powstaje audio:</strong> wybrany syntezator może nie udostępniać ścieżki audio, którą soundWave potrafi renderować. Spróbuj innego syntezatora i sprawdź log NVDA.</li>
-  <li><strong>Eloquence lub IBMTTS nie jest dostępny:</strong> najpierw sprawdź, czy syntezator działa w NVDA. SoundWave używa zainstalowanego dodatku, a dla IBMTTS także skonfigurowanej lokalizacji biblioteki. W razie potrzeby zainstaluj lub zaktualizuj odpowiedni dodatek, przeładuj NVDA i spróbuj ponownie; działających bibliotek zewnętrznych nie trzeba przenosić.</li>
+  <li>Nie powstaje plik z dźwiękiem: wybrany syntezator może nie korzystać z mechanizmu wyjścia audio obsługiwanego przez soundWave. Spróbuj użyć innego syntezatora i sprawdź dziennik NVDA.</li>
+  <li>Eloquence lub IBMTTS jest niedostępny: najpierw sprawdź, czy syntezator działa w NVDA. SoundWave korzysta z zainstalowanego dodatku, a w przypadku IBMTTS także ze skonfigurowanej lokalizacji biblioteki. W razie potrzeby zainstaluj lub zaktualizuj odpowiedni dodatek, uruchom ponownie NVDA i spróbuj jeszcze raz. Nie trzeba przenosić poprawnie działających bibliotek zewnętrznych.</li>
   <li><strong>Orpheus się nie uruchamia:</strong> przełącz bieżący syntezator NVDA na Orpheus, a następnie ponownie otwórz soundWave.</li>
-  <li><strong>WorldVoice się nie inicjuje:</strong> sprawdź log NVDA pod kątem brakujących plików w WorldVoice-workspace. soundWave nie może renderować WorldVoice, dopóki sam WorldVoice nie załaduje się poprawnie.</li>
+  <li>WorldVoice nie uruchamia się poprawnie: sprawdź w dzienniku NVDA, czy nie brakuje plików w folderze WorldVoice-workspace. SoundWave nie może renderować mowy z WorldVoice, dopóki ten dodatek nie zostanie poprawnie wczytany.</li>
   <li><strong>Eksport MP3, FLAC lub M4A nie działa:</strong> zainstaluj ffmpeg i upewnij się, że polecenie ffmpeg działa z wiersza polecenia.</li>
   <li><strong>Renderowanie wygląda na zawieszone:</strong> użyj Anuluj. Jeśli problem się powtarza, dołącz do zgłoszenia nazwę syntezatora, ustawienia, typ wejścia i odpowiednie wpisy z logu NVDA.</li>
 </ul>
