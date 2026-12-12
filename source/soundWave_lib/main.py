@@ -622,7 +622,9 @@ class _HelpButtonAccessible(getattr(wx, "Accessible", object)):
         return (getattr(wx, "ACC_OK", 0), getattr(wx, "ROLE_SYSTEM_PUSHBUTTON", 0x2B))
 
     def GetKeyboardShortcut(self, childId):
-        return (getattr(wx, "ACC_OK", 0), "Alt+H")
+        mnemonic = re.search(r"&([^&])", self.window.GetLabel().replace("&&", ""))
+        shortcut = f"Alt+{mnemonic[1].upper()}" if mnemonic else ""
+        return (getattr(wx, "ACC_OK", 0), shortcut)
 
 
 def _create_help_button(parent) -> wx.Button:

@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: soundWave 1.2.18\n"
+"Project-Id-Version: soundWave 1.2.19\n"
 "Report-Msgid-Bugs-To: https://github.com/OnjLouis/soundWave/issues\n"
 "POT-Creation-Date: 2026-11-03 13:26+0000\n"
 "PO-Revision-Date: 2026-12-12 21:22+0100\n"
