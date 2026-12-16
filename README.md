@@ -29,6 +29,7 @@ soundWave is an NVDA add-on that renders text to an audio file using installed s
 
 ## Changes
 
+- 1.2.20: Fixed preview and rendering with Rehnuma Awaz 2.0.7 for Urdu, English, and mixed text. If Rehnuma Awaz sends English to another synthesizer during live speech, SoundWave uses its built-in English voice for the preview and recording without changing NVDA's speech settings. Thanks for the detailed report in [Issue #19](https://github.com/OnjLouis/soundWave/issues/19).
 - 1.2.19: Improved the Polish interface and manual, and fixed the Help shortcut announced by NVDA in translated interfaces. Thanks to DJ Graco for [PR #18](https://github.com/OnjLouis/soundWave/pull/18).
 - 1.2.18: SoundWave preview and render settings no longer overwrite NVDA's speech settings. Fixes [Issue 17](https://github.com/OnjLouis/soundWave/issues/17), reported with Lion Speech and ElevenLabsTTS.
 - 1.2.17: Fixed live speech becoming silent when eSpeak NG is selected, previewed or used for rendering, including when NVDA also uses eSpeak. Voice discovery and rendering now use an isolated worker with NVDA's installed engine and voice data. Cancellation and synth switching leave live speech independent. Fixes [Issue 16](https://github.com/OnjLouis/soundWave/issues/16).

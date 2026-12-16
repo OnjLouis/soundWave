@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: soundWave 1.2.19\n"
+"Project-Id-Version: soundWave 1.2.20\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-11-03 13:26+0000\n"
 "PO-Revision-Date: 2026-07-27 22:31+0200\n"
@@ -1370,6 +1370,26 @@ msgstr "&Automaticky hovoriť pri zmene hlasu, hovoriaceho alebo rýchlosti"
 
 #~ msgid "eciSetOutputBuffer failed (no callback/buffer accepted)."
 #~ msgstr "eciSetOutputBuffer zlyhalo (callback/buffer nebol prijatý)."
+
+#: source/soundWave_lib/synths/nvda_capture.py:444
+msgid "This Rehnuma Awaz version does not support direct audio capture."
+msgstr "Táto verzia Rehnuma Awaz nepodporuje priame zachytávanie zvuku."
+
+#: source/soundWave_lib/synths/nvda_capture.py:446
+msgid "Rehnuma Awaz initialized its audio player before capture could start."
+msgstr "Rehnuma Awaz spustil prehrávač zvuku skôr, ako sa mohlo začať zachytávanie."
+
+#: source/soundWave_lib/synths/nvda_capture.py:479
+msgid "Rehnuma Awaz could not select its own voice for audio capture."
+msgstr "Rehnuma Awaz nedokázal vybrať vstavaný hlas na zachytávanie zvuku."
+
+#: source/soundWave_lib/synths/nvda_capture.py:495
+msgid "Rehnuma Awaz did not load the selected voices."
+msgstr "Rehnuma Awaz nenačítal vybrané hlasy."
+
+#: source/soundWave_lib/synths/nvda_capture.py:586
+msgid "The selected Rehnuma Awaz voice is no longer available. Reopen the voice options."
+msgstr "Vybraný hlas Rehnuma Awaz už nie je dostupný. Znova otvorte možnosti hlasu."
 
 #~ msgid "IBM ECI render timed out."
 #~ msgstr "Vykresľovanie IBM ECI prekročilo časový limit."

@@ -118,6 +118,7 @@ class CaptureRoutingTests(unittest.TestCase):
             espeak_capture=types.SimpleNamespace(is_espeak_synth=lambda name: False),
         )
         names = {'_GenericCaptureWavePlayer', '_make_capture_wave_player_factory',
+                 '_attach_rehnuma_player', '_prepare_rehnuma_voice', '_wait_for_rehnuma_voice',
                  '_render_with_nvda_generic_capture'}
         nodes = [node for node in ast.parse(SOURCE.read_text(encoding='utf-8-sig')).body
                  if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in names]
@@ -126,6 +127,93 @@ class CaptureRoutingTests(unittest.TestCase):
         exec(compile(module, str(SOURCE), 'exec'), self.namespace)
         self.render_thread = None
         self.addCleanup(self.finish_render)
+
+    def rehnuma_driver(self, mode='normal'):
+        case = self
+        original_factory = PlaybackPlayer
+        output = types.SimpleNamespace(_createPlayer=original_factory, _player=None)
+
+        class Driver:
+            name = 'rehnuma_voices'
+            supportedNotifications = {case.notification}
+            _output = output
+            voice = 'Urdu'
+            availableVoices = {'Urdu': None, 'English': None}
+            availableEnglishvoices = {'English': None}
+            englishSynth = 'espeak'
+            rateBoost = False
+            rate, pitch, volume = 50, 50, 100
+            terminated = False
+
+            def isVoiceLoaded(self, voice):
+                return mode != 'unloaded'
+
+            def _selectedVoiceIds(self):
+                return [self.voice]
+
+            def speak(self, _sequence):
+                case.assertIs(case.wave.WavePlayer, PlaybackPlayer)
+                case.assertEqual(self.englishSynth, 'off')
+                case.assertTrue(self.rateBoost)
+                case.assertEqual((self.rate, self.pitch, self.volume), (0, 0, 0))
+                if mode == 'timeout':
+                    case.notification.notify(synth=object())
+                    return
+                if mode != 'empty':
+                    player = output._createPlayer(24000)
+                    player.feed(b'\x01\x00' * 4)
+                    mark = []
+                    player.feed(b'', lambda: mark.append(True))
+                    case.assertEqual(mark, [True])
+                    if mode == 'mixed':
+                        output._createPlayer(16000).feed(b'\x02\x00' * 4)
+                if mode == 'cancel':
+                    case.cancel.set()
+                case.notification.notify(synth=self)
+
+            def cancel(self):
+                pass
+
+            def terminate(self):
+                self.terminated = True
+
+        driver = Driver()
+        if mode == 'initialized':
+            output._player = PlaybackPlayer()
+        self.namespace['_get_synth_instance'] = lambda _name: driver
+        self.namespace['_apply_selector_options'] = lambda synth, opts: setattr(synth, 'voice', opts['voice'])
+        self.namespace['TIMEOUT_SECONDS'] = 0.1
+        return driver, original_factory
+
+    def render_rehnuma(self):
+        return self.namespace['_render_with_nvda_generic_capture'](
+            'test', self.output, 'rehnuma_voices', cancel_evt=self.cancel,
+            opts={'voice': 'English', 'rateBoost': True, 'rate': 0, 'pitch': 0, 'volume': 0},
+        )
+
+    def test_rehnuma_uses_only_its_private_player_and_the_requested_voice(self):
+        driver, factory = self.rehnuma_driver()
+        self.render_rehnuma()
+        with wave.open(self.output) as audio:
+            self.assertEqual((audio.getframerate(), audio.getnchannels(), audio.getsampwidth()), (24000, 1, 2))
+            self.assertEqual(audio.readframes(8), b'\x01\x00' * 4)
+        self.assertEqual(driver.voice, 'English')
+        self.assertIs(driver._output._createPlayer, factory)
+        self.assertTrue(driver.terminated)
+        self.assertEqual(self.notification.callbacks, [])
+
+    def test_rehnuma_does_not_write_failed_or_cancelled_captures(self):
+        for mode, error in (('unloaded', 'load'), ('timeout', 'timed out'), ('mixed', 'mixed'),
+                            ('initialized', 'initialized'), ('empty', 'no audio'), ('cancel', 'Cancelled')):
+            with self.subTest(mode=mode):
+                driver, factory = self.rehnuma_driver(mode)
+                with self.assertRaisesRegex(RuntimeError, error):
+                    self.render_rehnuma()
+                self.assertFalse(Path(self.output).exists())
+                self.assertTrue(driver.terminated)
+                self.assertIs(driver._output._createPlayer, factory)
+                self.assertIs(self.wave.WavePlayer, PlaybackPlayer)
+                self.assertEqual(self.notification.callbacks, [])
 
     def render(self):
         try:

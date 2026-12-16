@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: soundWave 1.2.19\n"
+"Project-Id-Version: soundWave 1.2.20\n"
 "Report-Msgid-Bugs-To: https://github.com/OnjLouis/soundWave/issues\n"
 "POT-Creation-Date: 2026-11-03 13:26+0000\n"
 "PO-Revision-Date: 2026-12-12 21:22+0100\n"
@@ -582,8 +582,8 @@ msgid ""
 "Available tokens: %source%, %engine%, %voice%, and %number%. The number "
 "token is mainly for batch file names."
 msgstr ""
-"Dostępne znaczniki: %source%, %engine%, %voice% i %number%. Znacznik "
-"%number% służy głównie do numerowania plików w trybie wsadowym."
+"Dostępne znaczniki: %source%, %engine%, %voice%, %number%. Znacznik "
+"%number% jest używany głównie do numerowania plików w trybie wsadowym."
 
 #: source/soundWave_lib/main.py:3037
 #, no-python-format
@@ -1410,6 +1410,26 @@ msgstr "&Automatycznie odtwarzaj mowę przy zmianie głosu, mówcy lub szybkośc
 #~ msgstr ""
 #~ "eciSetOutputBuffer nie powiodło się (nie "
 #~ "zaakceptowano callbacka/bufora)."
+
+#: source/soundWave_lib/synths/nvda_capture.py:444
+msgid "This Rehnuma Awaz version does not support direct audio capture."
+msgstr "Ta wersja Rehnuma Awaz nie obsługuje bezpośredniego przechwytywania dźwięku."
+
+#: source/soundWave_lib/synths/nvda_capture.py:446
+msgid "Rehnuma Awaz initialized its audio player before capture could start."
+msgstr "Rehnuma Awaz uruchomił odtwarzacz dźwięku, zanim można było rozpocząć przechwytywanie."
+
+#: source/soundWave_lib/synths/nvda_capture.py:479
+msgid "Rehnuma Awaz could not select its own voice for audio capture."
+msgstr "Rehnuma Awaz nie mógł wybrać wbudowanego głosu do przechwytywania dźwięku."
+
+#: source/soundWave_lib/synths/nvda_capture.py:495
+msgid "Rehnuma Awaz did not load the selected voices."
+msgstr "Rehnuma Awaz nie wczytał wybranych głosów."
+
+#: source/soundWave_lib/synths/nvda_capture.py:586
+msgid "The selected Rehnuma Awaz voice is no longer available. Reopen the voice options."
+msgstr "Wybrany głos Rehnuma Awaz nie jest już dostępny. Otwórz ponownie opcje głosu."
 
 #~ msgid "IBM ECI render timed out."
 #~ msgstr "Renderowanie IBM ECI przekroczyło limit czasu."

@@ -437,6 +437,66 @@ def _restore_synth_settings(synth, snapshot: Dict[str, Any]) -> None:
             pass
 
 
+def _attach_rehnuma_player(synth, players):
+    output = getattr(synth, "_output", None)
+    factory = getattr(output, "_createPlayer", None)
+    if not callable(factory) or not hasattr(output, "_player"):
+        raise RuntimeError(_("This Rehnuma Awaz version does not support direct audio capture."))
+    if output._player is not None:
+        raise RuntimeError(_("Rehnuma Awaz initialized its audio player before capture could start."))
+
+    class RehnumaPlayer(_GenericCaptureWavePlayer):
+        def feed(self, data, onDone=None):
+            # Unlike NVDA's WavePlayer, Rehnuma has no byte-count argument.
+            super().feed(data, onDone=onDone)
+
+    def create(sample_rate):
+        player = RehnumaPlayer(samplesPerSec=sample_rate)
+        players.append(player)
+        return player
+
+    output._createPlayer = create
+
+    def restore():
+        if getattr(output, "_createPlayer", None) is create:
+            output._createPlayer = factory
+
+    return restore
+
+
+def _prepare_rehnuma_voice(synth, voice="", *, list_all=False):
+    if not isinstance(getattr(synth, "englishSynth", None), str):
+        raise RuntimeError(_("This Rehnuma Awaz version does not support direct audio capture."))
+    # Keep both languages inside Rehnuma. A directly selected English voice
+    # requires its single-voice mode, which also exposes it in the chooser.
+    if list_all or synth.englishSynth == "off":
+        synth.englishSynth = "off"
+    else:
+        synth.englishSynth = synth.name
+        if voice and voice in synth.availableEnglishvoices:
+            synth.englishSynth = "off"
+    if synth.englishSynth not in {synth.name, "off"}:
+        raise RuntimeError(_("Rehnuma Awaz could not select its own voice for audio capture."))
+
+
+def _wait_for_rehnuma_voice(synth, cancel_evt):
+    # The driver can otherwise speak with the previous voice while a new
+    # one loads, or defer the request to the GUI thread during a preview.
+    selected = getattr(synth, "_selectedVoiceIds", None)
+    loaded = getattr(synth, "isVoiceLoaded", None)
+    if not callable(selected) or not callable(loaded):
+        raise RuntimeError(_("This Rehnuma Awaz version does not support direct audio capture."))
+    voices = selected()
+    deadline = time.monotonic() + min(15.0, float(TIMEOUT_SECONDS))
+    while voices and not all(loaded(voice) for voice in voices):
+        if cancel_evt.wait(0.05):
+            raise RuntimeError(_("Cancelled."))
+        if time.monotonic() >= deadline:
+            raise RuntimeError(_("Rehnuma Awaz did not load the selected voices."))
+    if not voices:
+        raise RuntimeError(_("Rehnuma Awaz did not load the selected voices."))
+
+
 def _render_with_nvda_generic_capture(
     text: str,
     out_wav: str,
@@ -468,8 +528,10 @@ def _render_with_nvda_generic_capture(
     expects_done_notification = False
     is_google_tts = google_tts.is_google_tts_synth(synth_name)
     is_pocket_tts = pocket_tts.is_pocket_tts_synth(synth_name)
+    is_rehnuma = (synth_name or "").casefold() == "rehnuma_voices"
     original_settings: Dict[str, Any] = {}
     capture_factory = None
+    restore_player = None
 
     def _on_synth_done(synth=None, **kwargs):
         nonlocal saw_done_notification
@@ -481,8 +543,10 @@ def _render_with_nvda_generic_capture(
 
     current_synth_holder = {"synth": None, "initializing": True}
     try:
-        capture_factory = _make_capture_wave_player_factory(players, old_wave_player, current_synth_holder)
-        if not is_google_tts and not is_pocket_tts:
+        if is_rehnuma and cancel_evt.is_set():
+            raise RuntimeError(_("Cancelled."))
+        if not (is_google_tts or is_pocket_tts or is_rehnuma):
+            capture_factory = _make_capture_wave_player_factory(players, old_wave_player, current_synth_holder)
             nvwave.WavePlayer = capture_factory
         try:
             synth = _get_synth_instance(synth_name)
@@ -491,7 +555,11 @@ def _render_with_nvda_generic_capture(
             current_synth_holder["initializing"] = False
         if synth is None or not hasattr(synth, "speak"):
             raise RuntimeError(_("Couldn't create NVDA synth instance for %s.") % synth_name)
-        original_settings = _snapshot_synth_settings(synth)
+        if is_rehnuma:
+            restore_player = _attach_rehnuma_player(synth, players)
+            _prepare_rehnuma_voice(synth, (opts or {}).get("voice"))
+        else:
+            original_settings = _snapshot_synth_settings(synth)
         if (synth_name or "").lower() == "worldvoice" and not hasattr(synth, "_voiceManager"):
             raise RuntimeError(
                 _(
@@ -505,21 +573,22 @@ def _render_with_nvda_generic_capture(
             return pocket_tts.render_to_wav(text, out_wav, synth, opts=opts, progress=progress, cancel_evt=cancel_evt)
         if opts:
             _apply_selector_options(synth, opts)
-            try:
-                if "rate" in opts and hasattr(synth, "rate"):
-                    synth.rate = int(opts.get("rate", 50) or 50)
-            except Exception:
-                pass
-            try:
-                if "pitch" in opts and hasattr(synth, "pitch"):
-                    synth.pitch = int(opts.get("pitch", 50) or 50)
-            except Exception:
-                pass
-            try:
-                if "volume" in opts and hasattr(synth, "volume"):
-                    synth.volume = max(0, min(100, int(opts.get("volume", 100) or 100)))
-            except Exception:
-                pass
+            for attr, default in (("rate", 50), ("pitch", 50), ("volume", 100)):
+                try:
+                    if attr in opts and hasattr(synth, attr):
+                        value = opts[attr] if is_rehnuma else (opts[attr] or default)
+                        value = int(value)
+                        setattr(synth, attr, max(0, min(100, value)) if attr == "volume" else value)
+                except Exception:
+                    pass
+        if is_rehnuma:
+            if opts and opts.get("voice") and synth.voice != opts["voice"]:
+                raise RuntimeError(_("The selected Rehnuma Awaz voice is no longer available. Reopen the voice options."))
+            if opts and "rateBoost" in opts:
+                synth.rateBoost = bool(opts["rateBoost"])
+            _wait_for_rehnuma_voice(synth, cancel_evt)
+            if cancel_evt.is_set():
+                raise RuntimeError(_("Cancelled."))
         try:
             expects_done_notification = synthDriverHandler.synthDoneSpeaking in (getattr(synth, "supportedNotifications", set()) or set())
         except Exception:
@@ -527,7 +596,8 @@ def _render_with_nvda_generic_capture(
         try:
             synthDriverHandler.synthDoneSpeaking.register(_on_synth_done)
         except Exception:
-            pass
+            if is_rehnuma:
+                raise
         capture_text = _prepare_generic_capture_text(text, synth_name)
         synth.speak([capture_text])
 
@@ -557,7 +627,7 @@ def _render_with_nvda_generic_capture(
             # Some older/nonstandard synths may not notify synthDoneSpeaking.
             # Keep this as a conservative fallback only; short quiet gaps are
             # common in long renders and must not be treated as completion.
-            if total_bytes > 0 and not expects_done_notification and not saw_done_notification and last_audio and time.time() - last_audio >= fallback_quiet_seconds:
+            if total_bytes > 0 and not is_rehnuma and not expects_done_notification and not saw_done_notification and last_audio and time.time() - last_audio >= fallback_quiet_seconds:
                 break
             time.sleep(0.05)
         else:
@@ -582,8 +652,12 @@ def _render_with_nvda_generic_capture(
                 synth.terminate()
             except Exception:
                 pass
+        if restore_player is not None:
+            restore_player()
         current_synth_holder["synth"] = None
 
+    if is_rehnuma and cancel_evt.is_set():
+        raise RuntimeError(_("Cancelled."))
     active = [p for p in players if p.pcm]
     if not active:
         raise RuntimeError(
@@ -603,7 +677,7 @@ def _render_with_nvda_generic_capture(
         for player in active:
             wf.writeframes(bytes(player.pcm))
 
-    return "NVDA generic capture"
+    return "Rehnuma Awaz direct capture" if is_rehnuma else "NVDA generic capture"
 
 
 def _render_with_bestspeech_offline(
@@ -773,10 +847,18 @@ class GenericNvdaOptionsDialog(wx.Dialog):
         self.models: List[object] = []
         self.modelSettingId = ""
         self._populating = False
+        self._rehnumaPreviewCancel = None
+        self._rehnumaPendingPreview = None
 
         self.synth = loquendo.create_options_facade() if self.is_loquendo else _get_synth_instance(self.synth_id)
         if self.synth is None:
             raise RuntimeError(_("{synth} could not be initialized.").format(synth=self.synth_label))
+        if self.synth_id.casefold() == "rehnuma_voices":
+            try:
+                _prepare_rehnuma_voice(self.synth, list_all=True)
+            except Exception:
+                self.Destroy()
+                raise
         if self.synth_id.lower() == "worldvoice" and not hasattr(self.synth, "_voiceManager"):
             raise RuntimeError(
                 _(
@@ -911,6 +993,9 @@ class GenericNvdaOptionsDialog(wx.Dialog):
             _bind_numeric_page_keys(self.flowStepsSpin, 1, 10, page_step=2, callback=self._maybe_auto_test)
 
     def Destroy(self):
+        if self._rehnumaPreviewCancel is not None:
+            self._rehnumaPreviewCancel.set()
+        self._rehnumaPendingPreview = None
         try:
             if self.synth is not None and not self.is_loquendo:
                 self.synth.terminate()
@@ -1068,6 +1153,13 @@ class GenericNvdaOptionsDialog(wx.Dialog):
             pass
 
     def _on_test(self, evt=None, quiet: bool = False):
+        if self.synth_id.casefold() == "rehnuma_voices":
+            self._rehnumaPendingPreview = (self.get_options(persist=False), quiet)
+            if self._rehnumaPreviewCancel is not None:
+                self._rehnumaPreviewCancel.set()
+            else:
+                self._start_rehnuma_preview()
+            return
         tmp_dir = tempfile.mkdtemp(prefix="soundWave_generic_test_")
         tmp_wav = os.path.join(tmp_dir, "test.wav")
         try:
@@ -1118,6 +1210,48 @@ class GenericNvdaOptionsDialog(wx.Dialog):
                 pass
             if not quiet:
                 _error(str(e))
+
+    def _start_rehnuma_preview(self):
+        opts, quiet = self._rehnumaPendingPreview
+        self._rehnumaPendingPreview = None
+        cancel = self._rehnumaPreviewCancel = threading.Event()
+        synth_id, sample = self.synth_id, self.SAMPLE_TEXT
+
+        def finish(folder, output, error):
+            self._rehnumaPreviewCancel = None
+            try:
+                if not cancel.is_set():
+                    if error:
+                        if not quiet:
+                            _error(error)
+                    else:
+                        _play_wav(output)
+                        _defer_delete_dir(folder, output)
+                        folder = None
+            except Exception as exc:
+                if not quiet:
+                    _error(str(exc))
+            finally:
+                if folder:
+                    shutil.rmtree(folder, ignore_errors=True)
+                if self._rehnumaPendingPreview is not None:
+                    self._start_rehnuma_preview()
+
+        def render():
+            folder = output = None
+            error = ""
+            try:
+                folder = tempfile.mkdtemp(prefix="soundWave_generic_test_")
+                output = os.path.join(folder, "test.wav")
+                _render_with_nvda_generic_capture(sample, output, synth_id, cancel_evt=cancel, opts=opts)
+            except Exception as exc:
+                error = str(exc) or type(exc).__name__
+            if cancel.is_set() and folder:
+                shutil.rmtree(folder, ignore_errors=True)
+                folder = None
+            wx.CallAfter(finish, folder, output, error)
+
+        threading.Thread(target=render, name="soundWave-Rehnuma-preview", daemon=True).start()
 
     def get_options(self, persist: bool = True) -> Dict[str, Any]:
         opts = {
