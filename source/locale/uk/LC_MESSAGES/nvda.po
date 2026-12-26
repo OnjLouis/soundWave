@@ -1,0 +1,1209 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: soundWave\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-26 14:01+0200\n"
+"PO-Revision-Date: 2026-12-26 14:50+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Generator: Poedit 3.10\n"
+"X-Poedit-Basepath: .\n"
+
+#: source/soundWave_lib/main.py:40
+#, python-brace-format
+msgid ""
+"Output path exists but is not a folder:\n"
+"{path}"
+msgstr ""
+"Вихідний шлях існує, але не є папкою:\n"
+"{path}"
+
+#: source/soundWave_lib/main.py:47
+#, python-brace-format
+msgid ""
+"SoundWave cannot write to this output folder:\n"
+"{path}\n"
+"\n"
+"{error}"
+msgstr ""
+"SoundWave не може записувати файли в цю вихідну папку:\n"
+"{path}\n"
+"\n"
+"{error}"
+
+#: source/soundWave_lib/main.py:310 source/soundWave_lib/synths/dectalk.py:70
+msgid "&Auto speak when changing settings"
+msgstr "&Автоматично озвучувати при зміні налаштувань"
+
+#: source/soundWave_lib/main.py:599
+msgid "The soundWave manual could not be found."
+msgstr "Не вдалося знайти довідку soundWave."
+
+#: source/soundWave_lib/main.py:604
+#, python-format
+msgid ""
+"The soundWave manual could not be opened:\n"
+"%s"
+msgstr ""
+"Не вдалося відкрити довідку soundWave:\n"
+"%s"
+
+#: source/soundWave_lib/main.py:619 source/soundWave_lib/main.py:634
+msgid "Help"
+msgstr "Довідка"
+
+#: source/soundWave_lib/main.py:631
+msgid "&Help"
+msgstr "Довідка (&H)"
+
+#: source/soundWave_lib/main.py:635
+msgid "Open the soundWave manual. Shortcut: Alt+H."
+msgstr "Відкрити довідку soundWave. Комбінація клавіш: Alt+H."
+
+#: source/soundWave_lib/main.py:734
+msgid "&Open folder"
+msgstr "&Відкрити папку"
+
+#: source/soundWave_lib/main.py:810
+msgid "unknown read error"
+msgstr "невідома помилка читання"
+
+#: source/soundWave_lib/main.py:823
+msgid "Choose input source:"
+msgstr "Виберіть джерело вхідних даних:"
+
+#: source/soundWave_lib/main.py:825
+msgid "Use clipboard text"
+msgstr "Використати текст із буфера обміну"
+
+#: source/soundWave_lib/main.py:825
+msgid "Open text file"
+msgstr "Відкрити текстовий файл"
+
+#: source/soundWave_lib/main.py:825
+msgid "Type or paste text"
+msgstr "Ввести або вставити текст"
+
+#: source/soundWave_lib/main.py:825 source/soundWave_lib/main.py:892
+msgid "Open text folder"
+msgstr "Відкрити папку з текстовими файлами"
+
+#: source/soundWave_lib/main.py:845
+msgid "Clipboard"
+msgstr "Буфер обміну"
+
+#: source/soundWave_lib/main.py:847
+msgid "No text on clipboard."
+msgstr "У буфері обміну немає тексту."
+
+#: source/soundWave_lib/main.py:857
+msgid "Open text to render"
+msgstr "Відкрити текст для перетворення"
+
+#: source/soundWave_lib/main.py:859
+msgid "Text files (*.txt)|*.txt|Markdown files (*.md)|*.md|All files (*.*)|*.*"
+msgstr "Текстові файли (*.txt)|*.txt|Файли Markdown (*.md)|*.md|Усі файли (*.*)|*.*"
+
+#: source/soundWave_lib/main.py:878
+#, python-brace-format
+msgid ""
+"Couldn't read input file:\n"
+"{error}"
+msgstr ""
+"Не вдалося прочитати вхідний файл:\n"
+"{error}"
+
+#: source/soundWave_lib/main.py:882
+msgid "The selected text file is empty."
+msgstr "Вибраний текстовий файл порожній."
+
+#: source/soundWave_lib/main.py:884 source/soundWave_lib/main.py:923
+msgid "file"
+msgstr "файл"
+
+#: source/soundWave_lib/main.py:925
+msgid "The selected folder does not contain any readable text files."
+msgstr "У вибраній папці немає текстових файлів, які можна прочитати."
+
+#: source/soundWave_lib/main.py:934
+msgid "Enter text to render:"
+msgstr "Введіть текст для перетворення:"
+
+#: source/soundWave_lib/main.py:949
+#, python-brace-format
+msgid "Couldn't open input dialog: {error}"
+msgstr "Не вдалося відкрити діалог введення: {error}"
+
+#: source/soundWave_lib/main.py:956 source/soundWave_lib/main.py:967
+msgid "Typed"
+msgstr "Введений текст"
+
+#: source/soundWave_lib/main.py:983 source/soundWave_lib/main.py:1004 source/soundWave_lib/main.py:1138 source/soundWave_lib/main.py:1183
+msgid "Rendering…"
+msgstr "Перетворення…"
+
+#: source/soundWave_lib/main.py:995
+msgid "Progress"
+msgstr "Перебіг виконання"
+
+#: source/soundWave_lib/main.py:1013 source/soundWave_lib/main.py:1156
+msgid "Show &details"
+msgstr "Показати &подробиці"
+
+#: source/soundWave_lib/main.py:1020
+msgid "&Minimize"
+msgstr "Згорнути (&M)"
+
+#: source/soundWave_lib/main.py:1026
+msgid "&Cancel"
+msgstr "&Скасувати"
+
+#: source/soundWave_lib/main.py:1081
+msgid "Cancelling…"
+msgstr "Скасування…"
+
+#: source/soundWave_lib/main.py:1140
+msgid "Hide &details"
+msgstr "Приховати &подробиці"
+
+#: source/soundWave_lib/main.py:1328 source/soundWave_lib/main.py:2853
+msgid "unknown"
+msgstr "невідомо"
+
+#: source/soundWave_lib/main.py:1445
+msgid "WAV audio (*.wav)|*.wav"
+msgstr "Аудіо WAV (*.wav)|*.wav"
+
+#: source/soundWave_lib/main.py:1447
+msgid "MP3 audio (*.mp3)|*.mp3|FLAC audio (*.flac)|*.flac|M4A audio (*.m4a)|*.m4a"
+msgstr "Аудіо MP3 (*.mp3)|*.mp3|Аудіо FLAC (*.flac)|*.flac|Аудіо M4A (*.m4a)|*.m4a"
+
+#: source/soundWave_lib/main.py:1469
+msgid "Save audio as…"
+msgstr "Зберегти аудіо як…"
+
+#: source/soundWave_lib/main.py:1509
+#, python-format
+msgid "%s requires ffmpeg on PATH. Please choose WAV."
+msgstr "Для формату %s потрібен ffmpeg у системному шляху PATH. Виберіть WAV."
+
+#: source/soundWave_lib/main.py:1524
+msgid "Choose output format for all files:"
+msgstr "Виберіть вихідний формат для всіх файлів:"
+
+#: source/soundWave_lib/main.py:1574
+msgid "SoundWave could not choose a unique file for the typed text."
+msgstr "SoundWave не вдалося вибрати унікальну назву файла для введеного тексту."
+
+#: source/soundWave_lib/main.py:1638
+msgid "soundWave - Synthesizer"
+msgstr "soundWave — Синтезатор"
+
+#: source/soundWave_lib/main.py:1641
+msgid "Choose a &synthesizer to render with:"
+msgstr "Виберіть &синтезатор для перетворення:"
+
+#: source/soundWave_lib/main.py:1712
+msgid "Record base &folder:"
+msgstr "Базова &папка для записів:"
+
+#: source/soundWave_lib/main.py:1715
+msgid "&Browse…"
+msgstr "&Огляд…"
+
+#: source/soundWave_lib/main.py:1723
+msgid ""
+"Tip: this is the default save folder for renders. Output folders are named by your SoundWave templates.\n"
+"Leave blank to use Documents\\SoundWave. You can also set this in NVDA Settings, soundWave."
+msgstr ""
+"Порада: це початкова папка для збереження перетворених файлів. Назви вихідних папок визначаються вашими шаблонами SoundWave.\n"
+"Залиште поле порожнім, щоб використовувати Documents\\SoundWave. Цю папку також можна вказати в категорії soundWave налаштувань NVDA."
+
+#: source/soundWave_lib/main.py:1759
+msgid "Choose record base folder"
+msgstr "Виберіть базову папку для записів"
+
+#: source/soundWave_lib/main.py:1819
+msgid "ffmpeg not found on PATH."
+msgstr "ffmpeg не знайдено в системному шляху PATH."
+
+#: source/soundWave_lib/main.py:1833
+#, python-brace-format
+msgid "ffmpeg failed: {error}"
+msgstr "Помилка ffmpeg: {error}"
+
+#: source/soundWave_lib/main.py:1833 source/soundWave_lib/main.py:1879 source/soundWave_lib/synths/sapi5.py:278
+msgid "unknown error"
+msgstr "невідома помилка"
+
+#: source/soundWave_lib/main.py:1853
+msgid "Sonic pitch post-processing requires ffmpeg on PATH."
+msgstr "Для післяобробки висоти тону Sonic потрібен ffmpeg у системному шляху PATH."
+
+#: source/soundWave_lib/main.py:1879
+#, python-brace-format
+msgid "Sonic pitch post-processing failed: {error}"
+msgstr "Помилка післяобробки висоти тону Sonic: {error}"
+
+#: source/soundWave_lib/main.py:2016
+#, python-brace-format
+msgid "Renderer produced inconsistent WAV format between chunks ({actual!r} vs {expected!r})."
+msgstr "Засіб перетворення створив фрагменти WAV із різними форматами ({actual!r} замість {expected!r})."
+
+#: source/soundWave_lib/main.py:2060
+msgid "SoundWave is already open."
+msgstr "SoundWave уже відкрито."
+
+#: source/soundWave_lib/main.py:2092
+msgid "SoundWave could not open the render workflow."
+msgstr "SoundWave не вдалося відкрити діалог перетворення."
+
+#: source/soundWave_lib/main.py:2123
+msgid "NVDA synth"
+msgstr "Синтезатор NVDA"
+
+#: source/soundWave_lib/main.py:2183
+msgid "soundWave - SAPI5 32-bit options"
+msgstr "soundWave — Налаштування 32-бітного SAPI5"
+
+#: source/soundWave_lib/main.py:2237 source/soundWave_lib/main.py:2422
+msgid ""
+"Orpheus offline capture requires Orpheus to be your current NVDA synthesizer.\n"
+"\n"
+"Please switch NVDA to Orpheus, then open soundWave again."
+msgstr ""
+"Для автономного захоплення аудіо Orpheus потрібно, щоб Orpheus був поточним синтезатором NVDA.\n"
+"\n"
+"Перемкніть синтезатор NVDA на Orpheus і знову відкрийте soundWave."
+
+#: source/soundWave_lib/main.py:2311
+#, python-brace-format
+msgid "{synth} could not open its options dialog."
+msgstr "Не вдалося відкрити діалог налаштувань синтезатора {synth}."
+
+#: source/soundWave_lib/main.py:2312
+msgid "This synth"
+msgstr "Цей синтезатор"
+
+#: source/soundWave_lib/main.py:2382
+#, python-brace-format
+msgid ""
+"SoundWave could not save the typed text, so rendering was not started:\n"
+"{error}"
+msgstr ""
+"SoundWave не вдалося зберегти введений текст, тому перетворення не розпочато:\n"
+"{error}"
+
+#: source/soundWave_lib/main.py:2398
+msgid "Rendering started."
+msgstr "Перетворення розпочато."
+
+#: source/soundWave_lib/main.py:2462
+#, python-brace-format
+msgid ""
+"Orpheus rendering requires switching NVDA temporarily to a fallback synthesizer, but switching to '{fallback_synth}' failed.\n"
+"\n"
+"Please ensure at least one non-Orpheus NVDA synthesizer is available, then try again."
+msgstr ""
+"Для перетворення за допомогою Orpheus потрібно тимчасово перемкнути NVDA на резервний синтезатор, але не вдалося перемкнутися на «{fallback_synth}».\n"
+"\n"
+"Переконайтеся, що доступний хоча б один синтезатор NVDA, відмінний від Orpheus, і спробуйте ще раз."
+
+#: source/soundWave_lib/main.py:2493
+msgid "Google TTS For NVDA could not be initialized for rendering."
+msgstr "Не вдалося ініціалізувати Google TTS For NVDA для перетворення."
+
+#: source/soundWave_lib/main.py:2534
+msgid "Orpheus capture couldn't access the live Orpheus instance."
+msgstr "Не вдалося отримати доступ до активного екземпляра Orpheus для захоплення аудіо."
+
+#: source/soundWave_lib/main.py:2542
+msgid ""
+"SoundWave could not find the installed Eloquence/IBMTTS speech engine.\n"
+"\n"
+"Install or update the Eloquence or IBMTTS NVDA add-on, reload NVDA, then try again."
+msgstr ""
+"SoundWave не вдалося знайти встановлений рушій синтезу мовлення Eloquence/IBMTTS.\n"
+"\n"
+"Встановіть або оновіть додаток Eloquence чи IBMTTS для NVDA, перезавантажте NVDA й спробуйте ще раз."
+
+#: source/soundWave_lib/main.py:2666 source/soundWave_lib/main.py:2706 source/soundWave_lib/main.py:2736 source/soundWave_lib/main.py:2839 source/soundWave_lib/main.py:2897 source/soundWave_lib/synths/dectalk.py:395 source/soundWave_lib/synths/espeak.py:46
+#: source/soundWave_lib/synths/espeak.py:73 source/soundWave_lib/synths/espeak.py:82 source/soundWave_lib/synths/google_tts.py:176 source/soundWave_lib/synths/google_tts.py:225 source/soundWave_lib/synths/google_tts.py:233 source/soundWave_lib/synths/loquendo.py:150
+#: source/soundWave_lib/synths/nvda_capture.py:134 source/soundWave_lib/synths/nvda_capture.py:493 source/soundWave_lib/synths/nvda_capture.py:547 source/soundWave_lib/synths/nvda_capture.py:591 source/soundWave_lib/synths/nvda_capture.py:612
+#: source/soundWave_lib/synths/nvda_capture.py:660 source/soundWave_lib/synths/nvda_capture.py:800 source/soundWave_lib/synths/orpheus_classic.py:143 source/soundWave_lib/synths/pocket_tts.py:105 source/soundWave_lib/synths/pocket_tts.py:176
+#: source/soundWave_lib/synths/pocket_tts.py:207 source/soundWave_lib/synths/prose2000.py:77 source/soundWave_lib/synths/prose2000.py:104
+msgid "Cancelled."
+msgstr "Скасовано."
+
+#: source/soundWave_lib/main.py:2675
+#, python-format
+msgid "Chunk render output was not created: %s"
+msgstr "Не створено вихідний файл фрагмента: %s"
+
+#: source/soundWave_lib/main.py:2698
+msgid "Render failed: no audio parts were produced."
+msgstr "Не вдалося завершити перетворення: не створено жодного аудіофрагмента."
+
+#: source/soundWave_lib/main.py:2777
+#, python-brace-format
+msgid "Your typed text was saved to: {path}"
+msgstr "Введений вами текст збережено в: {path}"
+
+#: source/soundWave_lib/main.py:2822
+msgid "Render finished, but soundWave couldn't restore Orpheus as your live synthesizer. You may need to switch it back manually in NVDA's Synthesizer settings."
+msgstr "Перетворення завершено, але soundWave не вдалося відновити Orpheus як активний синтезатор. Можливо, доведеться вибрати його вручну в налаштуваннях синтезатора NVDA."
+
+#: source/soundWave_lib/main.py:2837
+msgid "Render timed out."
+msgstr "Перевищено час очікування перетворення."
+
+#: source/soundWave_lib/main.py:2848
+#, python-format
+msgid "%d files, starting with: %s"
+msgstr "Файлів: %d, починаючи з: %s"
+
+#: source/soundWave_lib/main.py:2850
+msgid "Render complete."
+msgstr "Перетворення завершено."
+
+#: source/soundWave_lib/main.py:2851
+#, python-brace-format
+msgid "Synth: {synth}"
+msgstr "Синтезатор: {synth}"
+
+#: source/soundWave_lib/main.py:2852
+#, python-brace-format
+msgid "Saved to: {path}"
+msgstr "Збережено в: {path}"
+
+#: source/soundWave_lib/main.py:2853
+#, python-brace-format
+msgid "Backend: {backend}"
+msgstr "Механізм перетворення: {backend}"
+
+#: source/soundWave_lib/main.py:2854
+#, python-brace-format
+msgid "Time taken: {duration}"
+msgstr "Витрачено часу: {duration}"
+
+#: source/soundWave_lib/main.py:2857
+#, python-brace-format
+msgid "Text saved to: {path}"
+msgstr "Текст збережено в: {path}"
+
+#: source/soundWave_lib/main.py:2859
+#, python-format
+msgid "Text chunks: %d"
+msgstr "Фрагментів тексту: %d"
+
+#: source/soundWave_lib/main.py:2861
+#, python-format
+msgid "Audio files: %d"
+msgstr "Аудіофайлів: %d"
+
+#: source/soundWave_lib/main.py:2863
+#, python-brace-format
+msgid "Audio length: {duration}"
+msgstr "Тривалість аудіо: {duration}"
+
+#: source/soundWave_lib/main.py:2872
+#, python-format
+msgid "Speed: %.2fx realtime"
+msgstr "Швидкість: %.2f× відносно реального часу"
+
+#: source/soundWave_lib/main.py:2874
+msgid "Speed: (unknown)"
+msgstr "Швидкість: (невідомо)"
+
+#: source/soundWave_lib/main.py:2877
+msgid "Render failed."
+msgstr "Помилка перетворення."
+
+#: source/soundWave_lib/main.py:2933
+msgid "Render stopped after five minutes without progress."
+msgstr "Перетворення зупинено після п’яти хвилин без прогресу."
+
+#: source/soundWave_lib/main.py:2945
+msgid "Rendering"
+msgstr "Перетворення"
+
+#: source/soundWave_lib/main.py:2948
+#, python-format
+msgid "%s… Elapsed %s"
+msgstr "%s… Минуло %s"
+
+#: source/soundWave_lib/main.py:2954
+#, python-format
+msgid "Synth: %s"
+msgstr "Синтезатор: %s"
+
+#: source/soundWave_lib/main.py:2955
+#, python-format
+msgid "Elapsed time: %s"
+msgstr "Минуло часу: %s"
+
+#: source/soundWave_lib/main.py:2969
+#, python-format
+msgid "File: %d of %d (%d complete)"
+msgstr "Файл: %d із %d (завершено %d)"
+
+#: source/soundWave_lib/main.py:2977
+#, python-format
+msgid "Text chunk: %d of %d (%d complete)"
+msgstr "Фрагмент тексту: %d із %d (завершено %d)"
+
+#: source/soundWave_lib/main.py:2995
+#, python-format
+msgid "Audio rendered: %s"
+msgstr "Створено аудіо: %s"
+
+#: source/soundWave_lib/main.py:2997
+#, python-format
+msgid "Conversion rate: %.2fx realtime"
+msgstr "Швидкість перетворення: %.2f× відносно реального часу"
+
+#: source/soundWave_lib/main.py:2999
+#, python-format
+msgid "Audio written: %s"
+msgstr "Записано аудіо: %s"
+
+#: source/soundWave_lib/main.py:3001
+#, python-format
+msgid "Write rate: %s/s"
+msgstr "Швидкість запису: %s/с"
+
+#: source/soundWave_lib/main.py:3004
+msgid "Audio progress: waiting for renderer output"
+msgstr "Перебіг створення аудіо: очікування даних від засобу перетворення"
+
+#: source/soundWave_lib/main.py:3010
+#, python-format
+msgid "Last audio update: %.1f s ago"
+msgstr "Останнє оновлення аудіо: %.1f с тому"
+
+#: source/soundWave_lib/main.py:3026 source/soundWave_lib/main.py:3151
+msgid "soundWave"
+msgstr "soundWave"
+
+#: source/soundWave_lib/main.py:3031
+msgid "Default save &folder:"
+msgstr "Початкова папка для &збереження:"
+
+#: source/soundWave_lib/main.py:3036
+msgid "Leave blank to use Documents\\SoundWave. SoundWave creates a subfolder under this folder using your naming templates. You can also change it for a single render on the first SoundWave screen."
+msgstr "Залиште поле порожнім, щоб використовувати Documents\\SoundWave. SoundWave створює в цій папці вкладену папку за вашими шаблонами назв. Ви також можете змінити її для окремого перетворення в першому діалозі SoundWave."
+
+#: source/soundWave_lib/main.py:3041
+msgid "&Browse..."
+msgstr "&Огляд..."
+
+#: source/soundWave_lib/main.py:3043
+msgid "Single render fol&der pattern:"
+msgstr "Шаблон назви &папки для окремого перетворення:"
+
+#: source/soundWave_lib/main.py:3045
+msgid "Single file &name pattern:"
+msgstr "Шаблон &імені окремого файла:"
+
+#: source/soundWave_lib/main.py:3047
+msgid "Batch folde&r pattern:"
+msgstr "Шаблон назви папки для па&кетного перетворення:"
+
+#: source/soundWave_lib/main.py:3049
+msgid "Batch file &pattern:"
+msgstr "Шаблон назви файла для пакетного пере&творення:"
+
+#: source/soundWave_lib/main.py:3054
+#, python-format
+msgid "Available tokens: %source%, %engine%, %voice%, and %number%. The number token is mainly for batch file names."
+msgstr "Доступні підстановки: %source%, %engine%, %voice% та %number%. Підстановка номера призначена переважно для імен файлів при пакетному перетворенні."
+
+#: source/soundWave_lib/main.py:3060
+#, python-format
+msgid "Defaults: folders use %engine% - %voice%; single files use %source%; batch files use %number% - %source%."
+msgstr "Початкові шаблони: для папок — %engine% - %voice%; для окремих файлів — %source%; для пакетного перетворення — %number% - %source%."
+
+#: source/soundWave_lib/main.py:3064
+msgid "Default output forma&t:"
+msgstr "Початковий &формат виведення:"
+
+#: source/soundWave_lib/main.py:3072
+msgid "MP3, FLAC, and M4A are available when ffmpeg is installed and available on PATH."
+msgstr "MP3, FLAC і M4A доступні, якщо встановлено ffmpeg і його можна запустити через системний шлях PATH."
+
+#: source/soundWave_lib/main.py:3075
+msgid "Enable pitch post-processin&g"
+msgstr "Уві&мкнути післяобробку висоти тону"
+
+#: source/soundWave_lib/main.py:3078
+msgid "Sonic pit&ch:"
+msgstr "Висота тону &Sonic:"
+
+#: source/soundWave_lib/main.py:3083
+msgid "Optional post-render pitch shift. 50 is unchanged; lower values deepen the finished audio and higher values raise it. The full range maps to roughly -12 to +12 semitones. Requires ffmpeg with rubberband support."
+msgstr "Необов’язкова зміна висоти тону після перетворення. Значення 50 залишає звук без змін; нижчі значення знижують висоту тону готового аудіо, а вищі — підвищують. Повний діапазон відповідає приблизно від -12 до +12 півтонів. Потрібен ffmpeg із підтримкою rubberband."
+
+#: source/soundWave_lib/main.py:3086
+msgid "Skip single-render Save &As dialog"
+msgstr "Пропускати діалог «Зберегти &як» для окремого перетворення"
+
+#: source/soundWave_lib/main.py:3088
+msgid "Skip batch output format &choice"
+msgstr "Пропускати ви&бір вихідного формату для пакетного перетворення"
+
+#: source/soundWave_lib/main.py:3093
+msgid "&Open output folder when the whole render finishes"
+msgstr "&Відкривати вихідну папку після завершення всього перетворення"
+
+#: source/soundWave_lib/main.py:3095
+msgid "Automatically pla&y rendered audio when rendering finishes"
+msgstr "Автоматично відтво&рювати аудіо після завершення перетворення"
+
+#: source/soundWave_lib/main.py:3097
+msgid "Show render &summary when rendering finishes"
+msgstr "Показувати підс&умок після завершення перетворення"
+
+#: source/soundWave_lib/main.py:3116
+msgid "Choose default soundWave save folder"
+msgstr "Виберіть початкову папку збереження soundWave"
+
+#: source/soundWave_lib/main.py:3172
+msgid "Open the soundWave text-to-audio render dialog."
+msgstr "Відкрити діалог перетворення тексту на аудіо soundWave."
+
+#: source/soundWave_lib/synths/dectalk.py:43
+msgid "soundWave - DECtalk options"
+msgstr "soundWave — Налаштування DECtalk"
+
+#: source/soundWave_lib/synths/dectalk.py:50 source/soundWave_lib/synths/ibmeci.py:128 source/soundWave_lib/synths/nvda_capture.py:886 source/soundWave_lib/synths/nvda_capture.py:1329 source/soundWave_lib/synths/orpheus.py:39 source/soundWave_lib/synths/sapi5.py:308
+#: source/soundWave_lib/synths/sonata.py:230
+msgid "&Voice:"
+msgstr "&Голос:"
+
+#: source/soundWave_lib/synths/dectalk.py:63 source/soundWave_lib/synths/nvda_capture.py:905 source/soundWave_lib/synths/sapi5.py:314
+msgid "&Rate:"
+msgstr "&Швидкість:"
+
+#: source/soundWave_lib/synths/dectalk.py:76 source/soundWave_lib/synths/ibmeci.py:144 source/soundWave_lib/synths/nvda_capture.py:951 source/soundWave_lib/synths/nvda_capture.py:1359 source/soundWave_lib/synths/orpheus.py:65 source/soundWave_lib/synths/sapi5.py:336
+#: source/soundWave_lib/synths/sonata.py:256
+msgid "&Test"
+msgstr "Перевірити (&T)"
+
+#: source/soundWave_lib/synths/dectalk.py:126
+#, python-brace-format
+msgid ""
+"DECtalk test failed:\n"
+"{error}"
+msgstr ""
+"Помилка перевірки DECtalk:\n"
+"{error}"
+
+#: source/soundWave_lib/synths/dectalk.py:235
+msgid "DECtalk addon not installed or dectalk.dll not found."
+msgstr "Додаток DECtalk не встановлено або не знайдено dectalk.dll."
+
+#: source/soundWave_lib/synths/dectalk.py:316
+msgid "DECtalk: could not register message window class."
+msgstr "DECtalk: не вдалося зареєструвати клас вікна повідомлень."
+
+#: source/soundWave_lib/synths/dectalk.py:329
+msgid "DECtalk: could not create message window."
+msgstr "DECtalk: не вдалося створити вікно повідомлень."
+
+#: source/soundWave_lib/synths/espeak.py:33
+msgid "NVDA's eSpeak runtime is missing or has an unsupported architecture."
+msgstr "Середовище виконання eSpeak у NVDA відсутнє або має непідтримувану архітектуру."
+
+#: source/soundWave_lib/synths/espeak.py:36
+msgid "NVDA's Python and eSpeak engine architectures do not match."
+msgstr "Архітектури Python у NVDA та рушія eSpeak не збігаються."
+
+#: source/soundWave_lib/synths/espeak.py:39
+msgid "SoundWave's eSpeak capture helper is missing."
+msgstr "Відсутній допоміжний компонент SoundWave для захоплення аудіо eSpeak."
+
+#: source/soundWave_lib/synths/espeak.py:75
+msgid "eSpeak capture timed out."
+msgstr "Перевищено час очікування захоплення аудіо eSpeak."
+
+#: source/soundWave_lib/synths/espeak.py:88
+#, python-brace-format
+msgid "eSpeak capture helper exited without a result (exit {code})."
+msgstr "Допоміжний компонент захоплення аудіо eSpeak завершив роботу без результату (код завершення {code})."
+
+#: source/soundWave_lib/synths/espeak.py:93
+msgid "The selected eSpeak voice is no longer available."
+msgstr "Вибраний голос eSpeak більше недоступний."
+
+#: source/soundWave_lib/synths/espeak.py:94
+msgid "The selected eSpeak variant is no longer available."
+msgstr "Вибраний варіант eSpeak більше недоступний."
+
+#: source/soundWave_lib/synths/espeak.py:95
+msgid "eSpeak produced no audio."
+msgstr "eSpeak не створив аудіо."
+
+#: source/soundWave_lib/synths/espeak.py:98
+#, python-brace-format
+msgid "eSpeak capture failed: {error}"
+msgstr "Помилка захоплення аудіо eSpeak: {error}"
+
+#: source/soundWave_lib/synths/google_tts.py:107 source/soundWave_lib/synths/google_tts.py:132
+#, python-format
+msgid "Selected Google TTS voice is not available: %s"
+msgstr "Вибраний голос Google TTS недоступний: %s"
+
+#: source/soundWave_lib/synths/google_tts.py:112
+msgid "No Google TTS voices are available."
+msgstr "Немає доступних голосів Google TTS."
+
+#: source/soundWave_lib/synths/google_tts.py:180
+msgid "Audio progress: waiting for Google to deliver audio"
+msgstr "Перебіг створення аудіо: очікування аудіоданих від Google"
+
+#: source/soundWave_lib/synths/google_tts.py:222
+msgid "Audio progress: reconnecting to Google TTS"
+msgstr "Перебіг створення аудіо: повторне підключення до Google TTS"
+
+#: source/soundWave_lib/synths/google_tts.py:228
+msgid "Google TTS bridge failed."
+msgstr "Помилка моста Google TTS."
+
+#: source/soundWave_lib/synths/google_tts.py:230
+#, python-format
+msgid "Google TTS render failed: %s"
+msgstr "Помилка перетворення Google TTS: %s"
+
+#: source/soundWave_lib/synths/google_tts.py:235
+msgid "Google TTS produced no audio."
+msgstr "Google TTS не створив аудіо."
+
+#: source/soundWave_lib/synths/ibmeci.py:23
+msgid "Engine default"
+msgstr "Початкове значення рушія"
+
+#: source/soundWave_lib/synths/ibmeci.py:24
+msgid "American English"
+msgstr "Англійська (США)"
+
+#: source/soundWave_lib/synths/ibmeci.py:24
+msgid "British English"
+msgstr "Англійська (Велика Британія)"
+
+#: source/soundWave_lib/synths/ibmeci.py:25
+msgid "Castilian Spanish"
+msgstr "Іспанська (Іспанія)"
+
+#: source/soundWave_lib/synths/ibmeci.py:25
+msgid "Latin American Spanish"
+msgstr "Іспанська (Латинська Америка)"
+
+#: source/soundWave_lib/synths/ibmeci.py:26
+msgid "French"
+msgstr "Французька"
+
+#: source/soundWave_lib/synths/ibmeci.py:26
+msgid "French Canadian"
+msgstr "Французька (Канада)"
+
+#: source/soundWave_lib/synths/ibmeci.py:26
+msgid "German"
+msgstr "Німецька"
+
+#: source/soundWave_lib/synths/ibmeci.py:27
+msgid "Italian"
+msgstr "Італійська"
+
+#: source/soundWave_lib/synths/ibmeci.py:27
+msgid "Mandarin Chinese"
+msgstr "Китайська (мандаринська)"
+
+#: source/soundWave_lib/synths/ibmeci.py:28
+msgid "Taiwanese Mandarin"
+msgstr "Китайська (мандаринська, Тайвань)"
+
+#: source/soundWave_lib/synths/ibmeci.py:28
+msgid "Brazilian Portuguese"
+msgstr "Португальська (Бразилія)"
+
+#: source/soundWave_lib/synths/ibmeci.py:29
+msgid "Japanese"
+msgstr "Японська"
+
+#: source/soundWave_lib/synths/ibmeci.py:29
+msgid "Finnish"
+msgstr "Фінська"
+
+#: source/soundWave_lib/synths/ibmeci.py:29
+msgid "Korean"
+msgstr "Корейська"
+
+#: source/soundWave_lib/synths/ibmeci.py:30
+msgid "Cantonese"
+msgstr "Кантонська"
+
+#: source/soundWave_lib/synths/ibmeci.py:30
+msgid "Hong Kong Cantonese"
+msgstr "Кантонська (Гонконг)"
+
+#: source/soundWave_lib/synths/ibmeci.py:31
+msgid "Dutch"
+msgstr "Нідерландська"
+
+#: source/soundWave_lib/synths/ibmeci.py:31
+msgid "Norwegian"
+msgstr "Норвезька"
+
+#: source/soundWave_lib/synths/ibmeci.py:31
+msgid "Swedish"
+msgstr "Шведська"
+
+#: source/soundWave_lib/synths/ibmeci.py:32
+msgid "Danish"
+msgstr "Данська"
+
+#: source/soundWave_lib/synths/ibmeci.py:32
+msgid "Thai"
+msgstr "Тайська"
+
+#: source/soundWave_lib/synths/ibmeci.py:33
+msgid "Adult Male 1"
+msgstr "Дорослий чоловічий 1"
+
+#: source/soundWave_lib/synths/ibmeci.py:33
+msgid "Adult Female 1"
+msgstr "Дорослий жіночий 1"
+
+#: source/soundWave_lib/synths/ibmeci.py:34
+msgid "Child 1"
+msgstr "Дитячий 1"
+
+#: source/soundWave_lib/synths/ibmeci.py:34
+msgid "Adult Male 2"
+msgstr "Дорослий чоловічий 2"
+
+#: source/soundWave_lib/synths/ibmeci.py:34
+msgid "Adult Male 3"
+msgstr "Дорослий чоловічий 3"
+
+#: source/soundWave_lib/synths/ibmeci.py:35
+msgid "Adult Female 2"
+msgstr "Дорослий жіночий 2"
+
+#: source/soundWave_lib/synths/ibmeci.py:35
+msgid "Elderly Female 1"
+msgstr "Літній жіночий 1"
+
+#: source/soundWave_lib/synths/ibmeci.py:36
+msgid "Elderly Male 1"
+msgstr "Літній чоловічий 1"
+
+#: source/soundWave_lib/synths/ibmeci.py:67 source/soundWave_lib/synths/nvda_capture.py:1335
+msgid "&Speed:"
+msgstr "&Швидкість:"
+
+#: source/soundWave_lib/synths/ibmeci.py:68 source/soundWave_lib/synths/nvda_capture.py:916 source/soundWave_lib/synths/nvda_capture.py:1341 source/soundWave_lib/synths/orpheus.py:47 source/soundWave_lib/synths/sapi5.py:320
+msgid "&Pitch:"
+msgstr "&Висота тону:"
+
+#: source/soundWave_lib/synths/ibmeci.py:69
+msgid "&Inflection:"
+msgstr "&Інтонація:"
+
+#: source/soundWave_lib/synths/ibmeci.py:70
+msgid "V&olume:"
+msgstr "Гу&чність:"
+
+#: source/soundWave_lib/synths/ibmeci.py:71
+msgid "Head si&ze:"
+msgstr "Глибина &голосу:"
+
+#: source/soundWave_lib/synths/ibmeci.py:72
+msgid "&Roughness:"
+msgstr "Х&рипкість:"
+
+#: source/soundWave_lib/synths/ibmeci.py:73
+msgid "&Breathiness:"
+msgstr "&Придих:"
+
+#: source/soundWave_lib/synths/ibmeci.py:110
+msgid "soundWave - IBM ECI options"
+msgstr "soundWave — Налаштування IBM ECI"
+
+#: source/soundWave_lib/synths/ibmeci.py:124
+msgid "Loading voice settings..."
+msgstr "Завантаження налаштувань голосу..."
+
+#: source/soundWave_lib/synths/ibmeci.py:129 source/soundWave_lib/synths/nvda_capture.py:888
+msgid "Varia&nt:"
+msgstr "Варіа&нт:"
+
+#: source/soundWave_lib/synths/ibmeci.py:130
+msgid "Sa&mple rate:"
+msgstr "Частота &дискретизації:"
+
+#: source/soundWave_lib/synths/ibmeci.py:191
+#, python-brace-format
+msgid "Could not load voice settings: {error}"
+msgstr "Не вдалося завантажити налаштування голосу: {error}"
+
+#: source/soundWave_lib/synths/ibmeci.py:214
+msgid "Voice settings ready."
+msgstr "Налаштування голосу готові."
+
+#: source/soundWave_lib/synths/ibmeci.py:310
+#, python-brace-format
+msgid ""
+"Test failed:\n"
+"{error}"
+msgstr ""
+"Помилка перевірки:\n"
+"{error}"
+
+#: source/soundWave_lib/synths/ibmeci.py:321
+msgid "Voice settings are not ready."
+msgstr "Налаштування голосу ще не готові."
+
+#: source/soundWave_lib/synths/loquendo.py:59
+msgid "The Loquendo TTS 7 NVDA add-on is not installed correctly."
+msgstr "Додаток Loquendo TTS 7 для NVDA встановлено неправильно."
+
+#: source/soundWave_lib/synths/loquendo.py:76
+msgid "No Loquendo TTS 7 voices are installed."
+msgstr "Не встановлено жодного голосу Loquendo TTS 7."
+
+#: source/soundWave_lib/synths/loquendo.py:98
+msgid "NVDA's 32-bit speech runtime could not be found."
+msgstr "Не вдалося знайти 32-бітне середовище виконання синтезу мовлення NVDA."
+
+#: source/soundWave_lib/synths/loquendo.py:114
+msgid "SoundWave's Loquendo capture helper is missing."
+msgstr "Відсутній допоміжний компонент SoundWave для захоплення аудіо Loquendo."
+
+#: source/soundWave_lib/synths/loquendo.py:153
+msgid "Loquendo capture timed out."
+msgstr "Перевищено час очікування захоплення аудіо Loquendo."
+
+#: source/soundWave_lib/synths/loquendo.py:157
+#, python-brace-format
+msgid "Loquendo capture helper stopped with exit code {code}."
+msgstr "Допоміжний компонент захоплення аудіо Loquendo завершив роботу з кодом {code}."
+
+#: source/soundWave_lib/synths/loquendo.py:163
+msgid "Loquendo capture failed."
+msgstr "Помилка захоплення аудіо Loquendo."
+
+#: source/soundWave_lib/synths/nvda_capture.py:68
+msgid "SoundWave cannot safely capture this synthesizer because NVDA runs it in a separate 32-bit speech host. Choose another synthesizer."
+msgstr "SoundWave не може безпечно захоплювати аудіо цього синтезатора, оскільки NVDA запускає його в окремому 32-бітному процесі синтезу мовлення. Виберіть інший синтезатор."
+
+#: source/soundWave_lib/synths/nvda_capture.py:126 source/soundWave_lib/synths/nvda_capture.py:1050 source/soundWave_lib/synths/nvda_capture.py:1104 source/soundWave_lib/synths/orpheus.py:163 source/soundWave_lib/synths/orpheus.py:218
+msgid "Default"
+msgstr "Початково"
+
+#: source/soundWave_lib/synths/nvda_capture.py:136
+msgid "BestSpeech did not finish changing language."
+msgstr "BestSpeech не завершив зміну мови."
+
+#: source/soundWave_lib/synths/nvda_capture.py:305 source/soundWave_lib/synths/nvda_capture.py:517
+msgid "NVDA audio module is not available; generic capture cannot run."
+msgstr "Аудіомодуль NVDA недоступний; універсальне захоплення аудіо неможливе."
+
+#: source/soundWave_lib/synths/nvda_capture.py:419
+msgid "The selected speech model is no longer available. Reopen the voice options."
+msgstr "Вибрана модель синтезу мовлення більше недоступна. Знову відкрийте налаштування голосу."
+
+#: source/soundWave_lib/synths/nvda_capture.py:444 source/soundWave_lib/synths/nvda_capture.py:469 source/soundWave_lib/synths/nvda_capture.py:488
+msgid "This Rehnuma Awaz version does not support direct audio capture."
+msgstr "Ця версія Rehnuma Awaz не підтримує безпосереднє захоплення аудіо."
+
+#: source/soundWave_lib/synths/nvda_capture.py:446
+msgid "Rehnuma Awaz initialized its audio player before capture could start."
+msgstr "Rehnuma Awaz ініціалізував свій аудіопрогравач, перш ніж вдалося розпочати захоплення аудіо."
+
+#: source/soundWave_lib/synths/nvda_capture.py:479
+msgid "Rehnuma Awaz could not select its own voice for audio capture."
+msgstr "Rehnuma Awaz не вдалося вибрати власний голос для захоплення аудіо."
+
+#: source/soundWave_lib/synths/nvda_capture.py:495 source/soundWave_lib/synths/nvda_capture.py:497
+msgid "Rehnuma Awaz did not load the selected voices."
+msgstr "Rehnuma Awaz не завантажив вибрані голоси."
+
+#: source/soundWave_lib/synths/nvda_capture.py:557
+#, python-format
+msgid "Couldn't create NVDA synth instance for %s."
+msgstr "Не вдалося створити екземпляр синтезатора NVDA для %s."
+
+#: source/soundWave_lib/synths/nvda_capture.py:566
+msgid "WorldVoice did not initialize its voice manager. Its workspace engines appear to be missing or failing to load; see the NVDA log for the missing WorldVoice-workspace DLLs."
+msgstr "WorldVoice не ініціалізував диспетчер голосів. Його рушії в робочій папці, імовірно, відсутні або не завантажуються; перегляньте журнал NVDA, щоб дізнатися, яких DLL у WorldVoice-workspace бракує."
+
+#: source/soundWave_lib/synths/nvda_capture.py:586
+msgid "The selected Rehnuma Awaz voice is no longer available. Reopen the voice options."
+msgstr "Вибраний голос Rehnuma Awaz більше недоступний. Знову відкрийте налаштування голосу."
+
+#: source/soundWave_lib/synths/nvda_capture.py:634
+msgid "Generic NVDA capture timed out."
+msgstr "Перевищено час очікування універсального захоплення аудіо NVDA."
+
+#: source/soundWave_lib/synths/nvda_capture.py:664
+msgid "Generic NVDA capture produced no audio. This synth may not use NVDA's WavePlayer path."
+msgstr "Універсальне захоплення аудіо NVDA не створило аудіо. Можливо, цей синтезатор не використовує WavePlayer NVDA."
+
+#: source/soundWave_lib/synths/nvda_capture.py:671
+msgid "Generic NVDA capture saw mixed audio formats between player instances."
+msgstr "Під час універсального захоплення аудіо NVDA виявлено різні формати аудіо в екземплярах програвача."
+
+#: source/soundWave_lib/synths/nvda_capture.py:701
+msgid "ctypes not available; cannot render BestSpeech."
+msgstr "ctypes недоступний; перетворення за допомогою BestSpeech неможливе."
+
+#: source/soundWave_lib/synths/nvda_capture.py:706
+msgid "BestSpeech addon not installed (synthDrivers.bestspeech not found)."
+msgstr "Додаток BestSpeech не встановлено (не знайдено synthDrivers.bestspeech)."
+
+#: source/soundWave_lib/synths/nvda_capture.py:775
+msgid "BestSpeech did not initialize its capture player."
+msgstr "BestSpeech не ініціалізував програвач для захоплення аудіо."
+
+#: source/soundWave_lib/synths/nvda_capture.py:806
+msgid "BestSpeech render timed out."
+msgstr "Перевищено час очікування перетворення BestSpeech."
+
+#: source/soundWave_lib/synths/nvda_capture.py:811
+msgid "BestSpeech produced no audio (no callback data)."
+msgstr "BestSpeech не створив аудіо (немає даних зворотного виклику)."
+
+#: source/soundWave_lib/synths/nvda_capture.py:833
+#, python-brace-format
+msgid "soundWave - {synth} options"
+msgstr "soundWave — Налаштування {synth}"
+
+#: source/soundWave_lib/synths/nvda_capture.py:855
+#, python-brace-format
+msgid "{synth} could not be initialized."
+msgstr "Не вдалося ініціалізувати {synth}."
+
+#: source/soundWave_lib/synths/nvda_capture.py:865
+msgid "WorldVoice did not initialize its voice manager. The NVDA log shows missing WorldVoice-workspace engine DLLs, so SoundWave cannot render it until WorldVoice itself loads cleanly."
+msgstr "WorldVoice не ініціалізував диспетчер голосів. Журнал NVDA вказує на відсутні DLL рушіїв у WorldVoice-workspace, тому SoundWave не може перетворювати текст за допомогою WorldVoice, доки сам WorldVoice не завантажуватиметься без помилок."
+
+#: source/soundWave_lib/synths/nvda_capture.py:875
+msgid "&Model:"
+msgstr "Мо&дель:"
+
+#: source/soundWave_lib/synths/nvda_capture.py:884 source/soundWave_lib/synths/nvda_capture.py:1323 source/soundWave_lib/synths/orpheus.py:35
+msgid "&Language:"
+msgstr "&Мова:"
+
+#: source/soundWave_lib/synths/nvda_capture.py:911
+msgid "Rate &boost:"
+msgstr "При&скорення:"
+
+#: source/soundWave_lib/synths/nvda_capture.py:920 source/soundWave_lib/synths/nvda_capture.py:1347 source/soundWave_lib/synths/orpheus.py:51 source/soundWave_lib/synths/sapi5.py:326
+msgid "Vol&ume:"
+msgstr "Гу&чність:"
+
+#: source/soundWave_lib/synths/nvda_capture.py:926
+msgid "&EOS sensitivity:"
+msgstr "Чутливість до кінця &речення (EOS):"
+
+#: source/soundWave_lib/synths/nvda_capture.py:937
+msgid "&Flow steps:"
+msgstr "&Кроки потоку:"
+
+#: source/soundWave_lib/synths/nvda_capture.py:1050
+msgid "No installed Google TTS voices found"
+msgstr "Не знайдено встановлених голосів Google TTS"
+
+#: source/soundWave_lib/synths/nvda_capture.py:1177
+msgid "Test is not available for this synthesizer."
+msgstr "Перевірка недоступна для цього синтезатора."
+
+#: source/soundWave_lib/synths/nvda_capture.py:1301
+msgid "soundWave - Keynote Gold options"
+msgstr "soundWave — Налаштування Keynote Gold"
+
+#: source/soundWave_lib/synths/nvda_capture.py:1330 source/soundWave_lib/synths/sapi5.py:309 source/soundWave_lib/synths/sonata.py:231
+msgid "(no voices found)"
+msgstr "(голосів не знайдено)"
+
+#: source/soundWave_lib/synths/nvda_capture.py:1352
+msgid "Rate &boost (faster)"
+msgstr "При&скорення (швидше)"
+
+#: source/soundWave_lib/synths/nvda_capture.py:1449
+#, python-brace-format
+msgid ""
+"Keynote Gold test failed:\n"
+"{error}"
+msgstr ""
+"Помилка перевірки Keynote Gold:\n"
+"{error}"
+
+#: source/soundWave_lib/synths/orpheus.py:25
+msgid "soundWave - Orpheus options"
+msgstr "soundWave — Налаштування Orpheus"
+
+#: source/soundWave_lib/synths/orpheus.py:43 source/soundWave_lib/synths/sonata.py:244
+msgid "&Speed (%):"
+msgstr "&Швидкість (%):"
+
+#: source/soundWave_lib/synths/orpheus.py:370
+msgid "Orpheus wrapper capture is not available in this driver."
+msgstr "Захоплення аудіо через обгортку Orpheus недоступне в цьому драйвері."
+
+#: source/soundWave_lib/synths/orpheus.py:413 source/soundWave_lib/synths/orpheus.py:477
+msgid "Orpheus render timed out waiting for end-of-string marker."
+msgstr "Перевищено час очікування маркера кінця рядка під час перетворення Orpheus."
+
+#: source/soundWave_lib/synths/orpheus.py:425 source/soundWave_lib/synths/orpheus.py:491
+msgid "Orpheus render failed: no audio was captured."
+msgstr "Помилка перетворення Orpheus: аудіо не захоплено."
+
+#: source/soundWave_lib/synths/orpheus.py:431
+msgid "ctypes not available; cannot render with Orpheus."
+msgstr "ctypes недоступний; перетворення за допомогою Orpheus неможливе."
+
+#: source/soundWave_lib/synths/orpheus.py:434
+msgid "Orpheus DLL not loaded."
+msgstr "DLL Orpheus не завантажено."
+
+#: source/soundWave_lib/synths/orpheus.py:436
+msgid "Orpheus DLL missing TTS_SetAudioMethod; cannot capture audio."
+msgstr "У DLL Orpheus відсутня функція TTS_SetAudioMethod; захоплення аудіо неможливе."
+
+#: source/soundWave_lib/synths/orpheus.py:438
+msgid "Orpheus driver missing speak(); cannot render."
+msgstr "У драйвері Orpheus відсутня функція speak(); перетворення неможливе."
+
+#: source/soundWave_lib/synths/orpheus_classic.py:156
+msgid "Orpheus Classic capture timed out."
+msgstr "Перевищено час очікування захоплення аудіо Orpheus Classic."
+
+#: source/soundWave_lib/synths/orpheus_classic.py:180
+msgid "Couldn't create Orpheus Classic for capture."
+msgstr "Не вдалося створити екземпляр Orpheus Classic для захоплення аудіо."
+
+#: source/soundWave_lib/synths/orpheus_classic.py:214
+msgid "Orpheus Classic capture produced no audio."
+msgstr "Захоплення аудіо Orpheus Classic не створило аудіо."
+
+#: source/soundWave_lib/synths/pocket_tts.py:126
+msgid "Pocket TTS could not render one short section of the text, even after splitting it into smaller parts."
+msgstr "Pocket TTS не вдалося перетворити один короткий фрагмент тексту навіть після його поділу на менші частини."
+
+#: source/soundWave_lib/synths/pocket_tts.py:178
+msgid "Pocket TTS engine did not become ready."
+msgstr "Рушій Pocket TTS не перейшов у стан готовності."
+
+#: source/soundWave_lib/synths/pocket_tts.py:184
+msgid "Pocket TTS engine is not loaded."
+msgstr "Рушій Pocket TTS не завантажено."
+
+#: source/soundWave_lib/synths/pocket_tts.py:186
+msgid "Pocket TTS has no selected voice file."
+msgstr "У Pocket TTS не вибрано файл голосу."
+
+#: source/soundWave_lib/synths/pocket_tts.py:194
+msgid "Pocket TTS needs numpy to render."
+msgstr "Для перетворення Pocket TTS потрібен numpy."
+
+#: source/soundWave_lib/synths/pocket_tts.py:202
+msgid "Pocket TTS had no speakable text to render."
+msgstr "У Pocket TTS немає тексту, придатного для озвучення."
+
+#: source/soundWave_lib/synths/pocket_tts.py:232
+msgid "Pocket TTS produced no audio."
+msgstr "Pocket TTS не створив аудіо."
+
+#: source/soundWave_lib/synths/prose2000.py:31
+msgid "Prose 2000 is not installed or could not be loaded."
+msgstr "Prose 2000 не встановлено або його не вдалося завантажити."
+
+#: source/soundWave_lib/synths/prose2000.py:34 source/soundWave_lib/synths/prose2000.py:65
+msgid "The Prose 2000 host or firmware files are unavailable."
+msgstr "Допоміжний процес Prose 2000 або файли мікропрограми недоступні."
+
+#: source/soundWave_lib/synths/prose2000.py:40
+msgid "There is no text to render."
+msgstr "Немає тексту для перетворення."
+
+#: source/soundWave_lib/synths/prose2000.py:82
+msgid "Prose 2000 rendering timed out."
+msgstr "Перевищено час очікування перетворення Prose 2000."
+
+#: source/soundWave_lib/synths/prose2000.py:111
+msgid "Prose 2000 produced no audio."
+msgstr "Prose 2000 не створив аудіо."
+
+#: source/soundWave_lib/synths/sapi5.py:73
+msgid "comtypes not available; cannot use SAPI5 renderer."
+msgstr "comtypes недоступний; перетворення за допомогою SAPI5 неможливе."
+
+#: source/soundWave_lib/synths/sapi5.py:201
+msgid "32-bit PowerShell was not found; cannot render 32-bit SAPI voices."
+msgstr "Не знайдено 32-бітний PowerShell; перетворення за допомогою 32-бітних голосів SAPI неможливе."
+
+#: source/soundWave_lib/synths/sapi5.py:278
+#, python-format
+msgid "32-bit SAPI render failed: %s"
+msgstr "Помилка перетворення 32-бітного SAPI: %s"
+
+#: source/soundWave_lib/synths/sapi5.py:280
+msgid "32-bit SAPI render failed: output file was not created."
+msgstr "Помилка перетворення 32-бітного SAPI: вихідний файл не створено."
+
+#: source/soundWave_lib/synths/sapi5.py:299
+msgid "soundWave - SAPI5 options"
+msgstr "soundWave — Налаштування SAPI5"
+
+#: source/soundWave_lib/synths/sapi5.py:331
+msgid "&Auto-speak when changing voice, rate, pitch, or volume"
+msgstr "&Автоматично озвучувати при зміні голосу, швидкості, висоти тону або гучності"
+
+#: source/soundWave_lib/synths/sapi5.py:405 source/soundWave_lib/synths/sonata.py:357
+msgid "Test failed:\n"
+msgstr "Помилка перевірки:\n"
+
+#: source/soundWave_lib/synths/sonata.py:68 source/soundWave_lib/synths/sonata.py:126
+msgid "Sonata or Dengjen Neural Voices is not installed."
+msgstr "Sonata або Dengjen Neural Voices не встановлено."
+
+#: source/soundWave_lib/synths/sonata.py:74
+msgid "The installed Sonata-compatible voice engine could not be loaded."
+msgstr "Не вдалося завантажити встановлений рушій голосів, сумісний із Sonata."
+
+#: source/soundWave_lib/synths/sonata.py:107
+msgid "No Sonata-compatible Piper voice configs were found."
+msgstr "Не знайдено конфігурацій голосів Piper, сумісних із Sonata."
+
+#: source/soundWave_lib/synths/sonata.py:133
+msgid "Failed to start the Sonata-compatible gRPC server."
+msgstr "Не вдалося запустити gRPC-сервер, сумісний із Sonata."
+
+#: source/soundWave_lib/synths/sonata.py:136
+msgid "The Sonata-compatible gRPC server did not provide a port."
+msgstr "GRPC-сервер, сумісний із Sonata, не надав порт."
+
+#: source/soundWave_lib/synths/sonata.py:156
+msgid "Sonata LoadVoice returned no voice_id."
+msgstr "Функція LoadVoice у Sonata не повернула voice_id."
+
+#: source/soundWave_lib/synths/sonata.py:223
+#, python-format
+msgid "soundWave - %s options"
+msgstr "soundWave — Налаштування %s"
+
+#: source/soundWave_lib/synths/sonata.py:237
+msgid "S&peaker:"
+msgstr "&Мовець:"
+
+#: source/soundWave_lib/synths/sonata.py:250
+msgid "&Auto-speak when changing voice, speaker, or speed"
+msgstr "&Автоматично озвучувати при зміні голосу, мовця або швидкості"
