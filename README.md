@@ -27,7 +27,11 @@ soundWave is an NVDA add-on that renders text to an audio file using installed s
 
 - Full help: [`source/doc/en/readme.html`](source/doc/en/readme.html)
 
+- Ukrainian help: [Довідка soundWave](source/doc/uk/readme.html)
+
 ## Changes
+
+- 1.2.21: Added the Ukrainian interface and manual. Thanks to [George-br](https://github.com/OnjLouis/soundWave/pull/20) for the translation. F1 and the Help button now open the manual in NVDA's language when available, with English as the fallback.
 
 - 1.2.20: Fixed preview and rendering with Rehnuma Awaz 2.0.7 for Urdu, English, and mixed text. If Rehnuma Awaz sends English to another synthesizer during live speech, SoundWave uses its built-in English voice for the preview and recording without changing NVDA's speech settings. Thanks for the detailed report in [Issue #19](https://github.com/OnjLouis/soundWave/issues/19).
 - 1.2.19: Improved the Polish interface and manual, and fixed the Help shortcut announced by NVDA in translated interfaces. Thanks to DJ Graco for [PR #18](https://github.com/OnjLouis/soundWave/pull/18).

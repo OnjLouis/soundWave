@@ -71,13 +71,7 @@ except Exception:
     pass
 
 
-def _load_soundwave_translation():
-    fallback = builtins.__dict__.get("_", lambda s: s)
-    try:
-        if fallback("Choose input source:") != "Choose input source:":
-            return fallback
-    except Exception:
-        pass
+def _language_candidates():
     try:
         import languageHandler
         lang = languageHandler.getLanguage()
@@ -85,8 +79,8 @@ def _load_soundwave_translation():
         lang = ""
     langs = []
     def _add_lang(value):
-        value = str(value or "").strip()
-        if not value or value.lower() in ("windows", "default", "system"):
+        value = str(value or "").strip().replace("-", "_")
+        if not re.fullmatch(r"[a-zA-Z]{2,3}(?:_[a-zA-Z0-9]+)*", value):
             return
         if value not in langs:
             langs.append(value)
@@ -99,12 +93,22 @@ def _load_soundwave_translation():
             _add_lang(_py_locale.getlocale()[0])
         except Exception:
             pass
+    return langs
+
+
+def _load_soundwave_translation():
+    fallback = builtins.__dict__.get("_", lambda s: s)
+    try:
+        if fallback("Choose input source:") != "Choose input source:":
+            return fallback
+    except Exception:
+        pass
     try:
         addon_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         translation = gettext.translation(
             "nvda",
             localedir=os.path.join(addon_root, "locale"),
-            languages=langs,
+            languages=_language_candidates(),
             fallback=True,
         )
         return translation.gettext
@@ -581,10 +585,9 @@ def _install_enter_to_ok(dlg: wx.Dialog):
 def _manual_path() -> str:
     try:
         addon_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        candidates = [
-            os.path.join(addon_root, "doc", "en", "readme.html"),
-            os.path.join(addon_root, "doc", "readme.html"),
-        ]
+        doc = os.path.join(addon_root, "doc")
+        candidates = [os.path.join(doc, lang, "readme.html") for lang in _language_candidates()]
+        candidates.extend((os.path.join(doc, "en", "readme.html"), os.path.join(doc, "readme.html")))
         for path in candidates:
             if os.path.isfile(path):
                 return path
