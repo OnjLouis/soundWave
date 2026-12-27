@@ -57,6 +57,178 @@ msgstr ""
 msgid "Help"
 msgstr "Довідка"
 
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Word pause:"
+msgstr "Пауза між &словами:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Phrase pau&se:"
+msgstr "Пауза між &фразами:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Intonation:"
+msgstr "&Інтонація:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&More Orpheus settings…"
+msgstr "Інші налаштуванн&я Orpheus…"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Orpheus Native settings"
+msgstr "Налаштування Orpheus Native"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "S&kim reading:"
+msgstr "&Побіжне читання:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Balance:"
+msgstr "&Баланс:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "B&ass:"
+msgstr "&Низькі частоти:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Treble:"
+msgstr "&Високі частоти:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "H&ead size:"
+msgstr "Розмір &голови:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Voicing:"
+msgstr "&Дзвінкість:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Sample &rate:"
+msgstr "&Частота дискретизації:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Glottal pulse:"
+msgstr "&Імпульс голосової щілини:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Synthesis &method:"
+msgstr "&Метод синтезу:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Spell all &words"
+msgstr "Читати всі слова по &літерах"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Read numbers as &digits"
+msgstr "Читати числа по &цифрах"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Speak spaces and sentence &punctuation"
+msgstr "Промовляти пробіли й &розділові знаки"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Speak s&ymbols"
+msgstr "Промовляти &символи"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Use pronunciation e&xceptions"
+msgstr "Використовувати вин&ятки вимови"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Interpret &numbers, currency and dates"
+msgstr "Розпізнавати числа, вал&юту й дати"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Replace unsupported a&ccents"
+msgstr "Замінювати непідтримувані ді&акритичні знаки"
+
+#: source/soundWave_lib/main.py
+msgid "&Live mode…"
+msgstr "Режим на&живо…"
+
+#: source/soundWave_lib/live.py
+msgid "soundWave - Live mode"
+msgstr "soundWave - Режим наживо"
+
+#: source/soundWave_lib/live.py
+msgid "Te&xt:"
+msgstr "&Текст:"
+
+#: source/soundWave_lib/live.py
+msgid "&Play"
+msgstr "&Відтворити"
+
+#: source/soundWave_lib/live.py
+msgid "Play se&lection"
+msgstr "Відтворити виді&лене"
+
+#: source/soundWave_lib/live.py
+msgid "S&top"
+msgstr "З&упинити"
+
+#: source/soundWave_lib/live.py
+msgid "&Open text…"
+msgstr "Від&крити текст…"
+
+#: source/soundWave_lib/live.py
+msgid "&Save text…"
+msgstr "&Зберегти текст…"
+
+#: source/soundWave_lib/live.py
+msgid "&Render audio…"
+msgstr "Створити &аудіофайл…"
+
+#: source/soundWave_lib/live.py
+msgid "Ready"
+msgstr "Готово"
+
+#: source/soundWave_lib/live.py
+msgid "&Close"
+msgstr "Зак&рити"
+
+#: source/soundWave_lib/live.py
+msgid "Select some text first."
+msgstr "Спочатку виділіть текст."
+
+#: source/soundWave_lib/live.py
+msgid "Enter some text first."
+msgstr "Спочатку введіть текст."
+
+#: source/soundWave_lib/live.py
+msgid "Live mode accepts up to {count} characters at once for this synthesizer. Select a shorter passage or use a normal render."
+msgstr "У режимі наживо цей синтезатор обробляє до {count} символів за раз. Виділіть коротший уривок або скористайтеся звичайним перетворенням."
+
+#: source/soundWave_lib/live.py
+msgid "Playing…"
+msgstr "Відтворення…"
+
+#: source/soundWave_lib/live.py
+msgid "The synthesizer returned no audio."
+msgstr "Синтезатор не створив звуку."
+
+#: source/soundWave_lib/live.py
+msgid "Audio saved to {path}"
+msgstr "Звук збережено в {path}"
+
+#: source/soundWave_lib/live.py
+msgid "Save your text before continuing?"
+msgstr "Зберегти текст перед продовженням?"
+
+#: source/soundWave_lib/live.py
+msgid "Save text"
+msgstr "Зберегти текст"
+
+#: source/soundWave_lib/live.py
+msgid "Open text"
+msgstr "Відкрити текст"
+
+#: source/soundWave_lib/live.py
+msgid "Text files (*.txt)|*.txt|All files (*.*)|*.*"
+msgstr "Текстові файли (*.txt)|*.txt|Усі файли (*.*)|*.*"
+
+#: source/soundWave_lib/live.py
+msgid "Text saved."
+msgstr "Текст збережено."
+
 #: source/soundWave_lib/main.py:631
 msgid "&Help"
 msgstr "Довідка (&H)"

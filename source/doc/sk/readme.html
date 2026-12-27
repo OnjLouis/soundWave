@@ -44,6 +44,12 @@ V paneli soundWave v nastaveniach NVDA prejdite klávesom Tab na tlačidlo Pomoc
 Ovládacie prvky dialógov majú klávesové skratky tam, kde je to praktické, napríklad <span class="kbd">Alt</span>+<span class="kbd">T</span> pre tlačidlo Testovať.
 </p>
 
+<h2>Režim naživo</h2>
+<p>Vyberte syntetizátor a namiesto OK zvoľte <strong>Režim naživo</strong> (Alt+V). Nastavte hlas a stlačte OK. Napíšte alebo prilepte text. Enter vloží nový riadok.</p>
+<p>Ctrl+Enter prehrá celý text, Ctrl+Shift+Enter iba výber. Escape zastaví prehrávanie. Ak nič nehrá, Escape zatvorí editor.</p>
+<p>Ctrl+O otvorí text a Ctrl+S ho uloží. Ctrl+R vykreslí celý text do zvukového súboru bez zatvorenia editora. Ak posledná ukážka zodpovedá celému textu, SoundWave uloží práve túto nahrávku.</p>
+<p>SoundWave odošle text naraz bez bežného spracovania symbolov v NVDA a bez odstránenia prázdnych riadkov. Pravidlá syntetizátora naďalej platia. Pri dlhých dokumentoch použite bežné vykresľovanie. Režim naživo podporuje Orpheus Native, nie starší Orpheus.</p>
+
 <h2>Vstup a výstup</h2>
 
 <ul>
@@ -278,6 +284,13 @@ soundWave používa aktualizačný kanál doplnkov NVDA kompatibilný s distrib�
 </p>
 
 <h2>Zmeny</h2>
+
+<h3>1.3.1</h3>
+<ul>
+  <li>Orpheus Native: ak chcete skrátiť prestávky, znížte hodnotu pauzy medzi frázami alebo slovami. Najnižšia hodnota je nula. Vedľa môžete nastaviť intonáciu. Ďalšie nastavenia Orphea obsahujú ostatné voľby z kruhu nastavení syntetizátora. SoundWave si pamätá vlastné hodnoty bez zmeny nastavení reči NVDA.</li>
+  <li>Pribudol režim naživo na prehrávanie a úpravu textu a ukladanie textu aj zvuku. Orpheus Native má teraz dva zoznamy: Jazyk a Hlas.</li>
+  <li>Ukážky hlasov sa teraz prehrávajú cez výstupné zariadenie vybraté v nastaveniach zvuku NVDA.</li>
+</ul>
 
 <h3>1.2.21</h3>
 <ul>

@@ -40,6 +40,12 @@ Może eksportować dźwięk z tekstu znajdującego się w schowku, z pliku tekst
 
 <p>W oknach renderowania soundWave naciśnij <span class="kbd">F1</span>, aby otworzyć ten podręcznik. W panelu soundWave w ustawieniach NVDA przejdź klawiszem Tab do przycisku <strong>Pomoc</strong> albo użyj <span class="kbd">Alt+P</span>. Kontrolki mają klawisze dostępu; na przykład <span class="kbd">Alt+U</span> uruchamia przycisk <strong>Testuj</strong>.</p>
 
+<h2>Tryb na żywo</h2>
+<p>Wybierz syntezator, a następnie <strong>Tryb na żywo</strong> (Alt+Y) zamiast OK. Ustaw głos i naciśnij OK. Wpisz lub wklej tekst. Enter rozpoczyna nowy wiersz.</p>
+<p>Ctrl+Enter odtwarza całość, a Ctrl+Shift+Enter tylko zaznaczenie. Escape zatrzymuje odtwarzanie. Gdy nic nie jest odtwarzane, Escape zamyka edytor.</p>
+<p>Ctrl+O otwiera tekst, a Ctrl+S go zapisuje. Ctrl+R renderuje cały tekst do pliku dźwiękowego bez zamykania edytora. Jeśli ostatni odsłuch obejmował cały tekst i tekst się nie zmienił, SoundWave zapisuje dokładnie to nagranie.</p>
+<p>Tekst trafia do syntezatora w całości, bez typowego przetwarzania symboli przez NVDA i usuwania pustych wierszy przez SoundWave. Nadal działają reguły syntezatora. Długie dokumenty renderuj w zwykłym trybie. Tryb na żywo obsługuje Orpheus Native, ale nie starszy Orpheus.</p>
+
 <h2>Wejście i wyjście</h2>
 
 <ul>
@@ -264,6 +270,13 @@ Większość okien ustawień zawiera:
 <p>soundWave korzysta z mechanizmu aktualizacji dodatków NVDA i jest przygotowany do dystrybucji przez Sklep z dodatkami.</p>
 
 <h2>Zmiany</h2>
+
+<h3>1.3.1</h3>
+<ul>
+  <li>Orpheus Native: zmniejsz pauzę między frazami lub między słowami, aby skrócić przerwy. Najniższa wartość to zero. Obok możesz ustawić intonację. Pozostałe opcje z pierścienia ustawień syntezatora znajdziesz w dodatkowych ustawieniach Orpheusa. SoundWave zapamiętuje własne wartości bez zmiany ustawień mowy NVDA.</li>
+  <li>Dodano tryb na żywo do odsłuchiwania i edycji tekstu oraz zapisywania tekstu i dźwięku. Orpheus Native ma teraz dwie listy: Język i Głos.</li>
+  <li>Podgląd głosu jest teraz odtwarzany przez urządzenie wyjściowe wybrane w ustawieniach dźwięku NVDA.</li>
+</ul>
 
 <h3>1.2.21</h3>
 <ul>

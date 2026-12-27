@@ -1205,13 +1205,7 @@ def _play_wav(path: str) -> str:
     # 1) Prefer nvwave (in-house NVDA playback)
     if nvwave is not None:
         try:
-            with wave.open(path, "rb") as wf:
-                ch = wf.getnchannels()
-                sr = wf.getframerate()
-                sw = wf.getsampwidth()
-            player = nvwave.WavePlayer(channels=ch, samplesPerSec=sr, bitsPerSample=sw * 8)
-            # nvwave can play straight from file
-            player.play(path)
+            nvwave.playWaveFile(path, asynchronous=True)
             return "nvwave"
         except Exception:
             pass
@@ -1709,6 +1703,10 @@ class SynthSelectDialog(wx.Dialog):
 
         self.choice = wx.Choice(self, choices=choices)
         sizer.Add(self.choice, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
+        self.liveButton = wx.Button(self, label=_("&Live mode…"))
+        self.liveButton.Bind(wx.EVT_BUTTON, lambda evt: self.EndModal(self.liveButton.GetId()))
+        self.choice.Bind(wx.EVT_CHOICE, self._update_live_button)
+        sizer.Add(self.liveButton, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
 
         # record base dir
         baseRow = wx.BoxSizer(wx.HORIZONTAL)
@@ -1748,10 +1746,16 @@ class SynthSelectDialog(wx.Dialog):
         else:
             self.choice.SetSelection(0)
 
+        self._update_live_button()
         try:
             self.choice.SetFocus()
         except Exception:
             pass
+
+    def _update_live_button(self, evt=None):
+        # Legacy Orpheus must switch NVDA away for the entire capture.
+        index = self.choice.GetSelection()
+        self.liveButton.Enable(index != wx.NOT_FOUND and self._choice_meta[index]["kind"] != "orpheus")
 
     def _on_browse(self, evt):
         current = self.baseDir.GetValue()
@@ -2105,7 +2109,9 @@ def _start_render_workflow():
     # 1) Choose synth + base record dir
     sd = SynthSelectDialog(parent)
     try:
-        if _show_modal(sd) != wx.ID_OK:
+        action = _show_modal(sd)
+        live_mode = action == sd.liveButton.GetId()
+        if not live_mode and action != wx.ID_OK:
             return
         synth_meta = sd.get_choice()
     finally:
@@ -2126,19 +2132,17 @@ def _start_render_workflow():
         synth_label = synth_meta.get("label", "") or nvda_name or _("NVDA synth")
 
     # 2) Input text
-    input_items = _pick_input_items(parent)
-    cleaned_items: List[Dict[str, str]] = []
-    for item in input_items:
-        cleaned_text = _clean_text_for_render(item.get("text", ""))
-        if cleaned_text:
-            cleaned = dict(item)
-            cleaned["text"] = cleaned_text
-            cleaned_items.append(cleaned)
-    if not cleaned_items:
-        return
-    is_batch = len(cleaned_items) > 1
-    text = cleaned_items[0]["text"]
-    base = cleaned_items[0].get("base", "output") or "output"
+    if not live_mode:
+        cleaned_items: List[Dict[str, str]] = []
+        for item in _pick_input_items(parent):
+            cleaned_text = _clean_text_for_render(item.get("text", ""))
+            if cleaned_text:
+                cleaned_items.append(dict(item, text=cleaned_text))
+        if not cleaned_items:
+            return
+        is_batch = len(cleaned_items) > 1
+        text = cleaned_items[0]["text"]
+        base = cleaned_items[0].get("base", "output") or "output"
 
     # 3) Per-synth options
     sonata_opts = None
@@ -2331,6 +2335,147 @@ def _start_render_workflow():
             except Exception:
                 pass
 
+    def _render_one(chunk_text: str, chunk_wav: str, cancel_evt, progress=None, google_synth=None) -> str:
+        if kind == "sonata":
+            return _render_with_sonata_offline(
+                text=chunk_text,
+                out_wav=chunk_wav,
+                cancel_evt=cancel_evt,
+                voice_config_path=str(sonata_opts["voice_config_path"]),
+                speaker=str(sonata_opts["speaker"]),
+                speed_percent=int(sonata_opts["speed_percent"]),
+            )
+
+        if kind == "dectalk":
+            _render_with_dectalk_offline(
+                text=chunk_text,
+                out_wav=chunk_wav,
+                voice=str((dectalk_opts or {}).get("voice", "Paul")),
+                rate=int((dectalk_opts or {}).get("rate", 180) or 180),
+                cancel_evt=cancel_evt,
+                progress=progress,
+            )
+            return "DECtalk"
+
+        if kind == "bestspeech":
+            _render_with_bestspeech_offline(
+                text=chunk_text,
+                out_wav=chunk_wav,
+                voice=str((bs_opts or {}).get("voice", "fred")),
+                rate=int((bs_opts or {}).get("rate", 90) or 90),
+                pitch=int((bs_opts or {}).get("pitch", 50) or 50),
+                volume=int((bs_opts or {}).get("volume", 100) or 100),
+                rate_boost=bool((bs_opts or {}).get("rateBoost", False)),
+                language=str((bs_opts or {}).get("language", "classic") or "classic"),
+                cancel_evt=cancel_evt,
+                progress=progress,
+            )
+            return "Keynote Gold"
+
+        if kind == "orpheus":
+            if _orpheus_live is None:
+                raise RuntimeError(_("Orpheus capture couldn't access the live Orpheus instance."))
+            return _render_with_orpheus_capture(chunk_text, chunk_wav, _orpheus_live, opts=orpheus_opts)
+
+        if kind == "ibmeci":
+            dll_path = eci["dllPath"]
+            if not dll_path or not os.path.isfile(dll_path):
+                raise RuntimeError(
+                    _(
+                        "SoundWave could not find the installed Eloquence/IBMTTS speech engine.\n\n"
+                        "Install or update the Eloquence or IBMTTS NVDA add-on, reload NVDA, then try again."
+                    )
+                )
+            _render_with_ibmeci_dll(
+                chunk_text,
+                chunk_wav,
+                dll_path,
+                opts=eci,
+                progress=progress,
+                cancel_evt=cancel_evt,
+            )
+            return "IBMECI"
+
+        if kind == "nvda":
+            joined = f"{nvda_name} {synth_label}".lower()
+            if prose2000.is_prose2000_synth(nvda_name, synth_label):
+                return prose2000.render_to_wav(
+                    chunk_text,
+                    chunk_wav,
+                    cancel_evt=cancel_evt,
+                    progress=progress,
+                    opts=nvda_opts,
+                )
+            if google_synth is not None:
+                return google_tts.render_to_wav(
+                    chunk_text,
+                    chunk_wav,
+                    google_synth,
+                    opts=nvda_opts,
+                    progress=progress,
+                    cancel_evt=cancel_evt,
+                )
+            if is_orpheus_classic_synth(nvda_name, synth_label):
+                return render_with_orpheus_classic_capture(
+                    chunk_text,
+                    chunk_wav,
+                    synth_name=nvda_name,
+                    cancel_evt=cancel_evt,
+                    progress=progress,
+                    opts=nvda_opts,
+                )
+            if loquendo.is_loquendo_synth(nvda_name, synth_label):
+                return loquendo.render_to_wav(
+                    chunk_text,
+                    chunk_wav,
+                    opts=nvda_opts,
+                    cancel_evt=cancel_evt,
+                    progress=progress,
+                    timeout_seconds=float(TIMEOUT_SECONDS),
+                )
+            if "speech api version 5" in joined or "_sapi5" in joined:
+                return _render_with_sapi5_32(
+                    chunk_text,
+                    chunk_wav,
+                    voice_name=str(_cfg_get("sapi532VoiceName", "") or "") or None,
+                    rate=int(_cfg_get("sapi532Rate", 0) or 0),
+                    volume=int(_cfg_get("sapi532Volume", 100) or 100),
+                    pitch=int(_cfg_get("sapi532Pitch", 0) or 0),
+                )
+            return _render_with_nvda_generic_capture(
+                chunk_text,
+                chunk_wav,
+                nvda_name,
+                cancel_evt=cancel_evt,
+                progress=progress,
+                opts=nvda_opts,
+                raw_text=live_mode,
+            )
+
+        if kind == "sapi5_32":
+            voice_name = str((sapi32_opts or {}).get("voiceName", "") or "") or None
+            rate = int((sapi32_opts or {}).get("rate", 0) or 0)
+            volume = int((sapi32_opts or {}).get("volume", 100) or 100)
+            pitch = int((sapi32_opts or {}).get("pitch", 0) or 0)
+            return _render_with_sapi5_32(chunk_text, chunk_wav, voice_name=voice_name, rate=rate, volume=volume, pitch=pitch)
+
+        voice_name = str(_cfg_get('sapi5VoiceName', '') or '') or None
+        rate = int(_cfg_get('sapi5Rate', 0) or 0)
+        volume = int(_cfg_get('sapi5Volume', 100) or 100)
+        pitch = int(_cfg_get('sapi5Pitch', 0) or 0)
+        _render_with_sapi5(chunk_text, chunk_wav, voice_name=voice_name, rate=rate, volume=volume, pitch=pitch)
+        return "SAPI5"
+
+    if live_mode:
+        from soundWave_lib.live import LiveDialog
+        dialog = LiveDialog(parent, synth_label, voice_label, _render_one,
+                            _chunk_size_for_render(kind, nvda_name, synth_label))
+        try:
+            _show_modal(dialog)
+        finally:
+            dialog.Destroy()
+        return
+
     # 4) Output path (defaults into record base dir / synth subdir)
     render_jobs: List[Dict[str, str]] = []
     if is_batch:
@@ -2495,136 +2640,6 @@ def _start_render_workflow():
                 if google_synth is None:
                     raise RuntimeError(_("Google TTS For NVDA could not be initialized for rendering."))
 
-            def _render_one(chunk_text: str, chunk_wav: str) -> str:
-                if kind == "sonata":
-                    return _render_with_sonata_offline(
-                        text=chunk_text,
-                        out_wav=chunk_wav,
-                        cancel_evt=cancel_evt,
-                        voice_config_path=str(sonata_opts["voice_config_path"]),
-                        speaker=str(sonata_opts["speaker"]),
-                        speed_percent=int(sonata_opts["speed_percent"]),
-                    )
-
-                if kind == "dectalk":
-                    _render_with_dectalk_offline(
-                        text=chunk_text,
-                        out_wav=chunk_wav,
-                        voice=str((dectalk_opts or {}).get("voice", "Paul")),
-                        rate=int((dectalk_opts or {}).get("rate", 180) or 180),
-                        cancel_evt=cancel_evt,
-                        progress=result.progress,
-                    )
-                    return "DECtalk"
-
-                if kind == "bestspeech":
-                    _render_with_bestspeech_offline(
-                        text=chunk_text,
-                        out_wav=chunk_wav,
-                        voice=str((bs_opts or {}).get("voice", "fred")),
-                        rate=int((bs_opts or {}).get("rate", 90) or 90),
-                        pitch=int((bs_opts or {}).get("pitch", 50) or 50),
-                        volume=int((bs_opts or {}).get("volume", 100) or 100),
-                        rate_boost=bool((bs_opts or {}).get("rateBoost", False)),
-                        language=str((bs_opts or {}).get("language", "classic") or "classic"),
-                        cancel_evt=cancel_evt,
-                        progress=result.progress,
-                    )
-                    return "Keynote Gold"
-
-                if kind == "orpheus":
-                    if _orpheus_live is None:
-                        raise RuntimeError(_("Orpheus capture couldn't access the live Orpheus instance."))
-                    return _render_with_orpheus_capture(chunk_text, chunk_wav, _orpheus_live, opts=orpheus_opts)
-
-                if kind == "ibmeci":
-                    dll_path = eci["dllPath"]
-                    if not dll_path or not os.path.isfile(dll_path):
-                        raise RuntimeError(
-                            _(
-                                "SoundWave could not find the installed Eloquence/IBMTTS speech engine.\n\n"
-                                "Install or update the Eloquence or IBMTTS NVDA add-on, reload NVDA, then try again."
-                            )
-                        )
-                    _render_with_ibmeci_dll(
-                        chunk_text,
-                        chunk_wav,
-                        dll_path,
-                        opts=eci,
-                        progress=result.progress,
-                        cancel_evt=cancel_evt,
-                    )
-                    return "IBMECI"
-
-                if kind == "nvda":
-                    joined = f"{nvda_name} {synth_label}".lower()
-                    if prose2000.is_prose2000_synth(nvda_name, synth_label):
-                        return prose2000.render_to_wav(
-                            chunk_text,
-                            chunk_wav,
-                            cancel_evt=cancel_evt,
-                            progress=result.progress,
-                            opts=nvda_opts,
-                        )
-                    if google_synth is not None:
-                        return google_tts.render_to_wav(
-                            chunk_text,
-                            chunk_wav,
-                            google_synth,
-                            opts=nvda_opts,
-                            progress=result.progress,
-                            cancel_evt=cancel_evt,
-                        )
-                    if is_orpheus_classic_synth(nvda_name, synth_label):
-                        return render_with_orpheus_classic_capture(
-                            chunk_text,
-                            chunk_wav,
-                            synth_name=nvda_name,
-                            cancel_evt=cancel_evt,
-                            progress=result.progress,
-                            opts=nvda_opts,
-                        )
-                    if loquendo.is_loquendo_synth(nvda_name, synth_label):
-                        return loquendo.render_to_wav(
-                            chunk_text,
-                            chunk_wav,
-                            opts=nvda_opts,
-                            cancel_evt=cancel_evt,
-                            progress=result.progress,
-                            timeout_seconds=float(TIMEOUT_SECONDS),
-                        )
-                    if "speech api version 5" in joined or "_sapi5" in joined:
-                        return _render_with_sapi5_32(
-                            chunk_text,
-                            chunk_wav,
-                            voice_name=str(_cfg_get("sapi532VoiceName", "") or "") or None,
-                            rate=int(_cfg_get("sapi532Rate", 0) or 0),
-                            volume=int(_cfg_get("sapi532Volume", 100) or 100),
-                            pitch=int(_cfg_get("sapi532Pitch", 0) or 0),
-                        )
-                    return _render_with_nvda_generic_capture(
-                        chunk_text,
-                        chunk_wav,
-                        nvda_name,
-                        cancel_evt=cancel_evt,
-                        progress=result.progress,
-                        opts=nvda_opts,
-                    )
-
-                if kind == "sapi5_32":
-                    voice_name = str((sapi32_opts or {}).get("voiceName", "") or "") or None
-                    rate = int((sapi32_opts or {}).get("rate", 0) or 0)
-                    volume = int((sapi32_opts or {}).get("volume", 100) or 100)
-                    pitch = int((sapi32_opts or {}).get("pitch", 0) or 0)
-                    return _render_with_sapi5_32(chunk_text, chunk_wav, voice_name=voice_name, rate=rate, volume=volume, pitch=pitch)
-
-                voice_name = str(_cfg_get('sapi5VoiceName', '') or '') or None
-                rate = int(_cfg_get('sapi5Rate', 0) or 0)
-                volume = int(_cfg_get('sapi5Volume', 100) or 100)
-                pitch = int(_cfg_get('sapi5Pitch', 0) or 0)
-                _render_with_sapi5(chunk_text, chunk_wav, voice_name=voice_name, rate=rate, volume=volume, pitch=pitch)
-                return "SAPI5"
-
             render_chunk_chars = _chunk_size_for_render(kind, nvda_name, synth_label)
             prepared_jobs = []
             for job_index, job in enumerate(render_jobs, start=1):
@@ -2671,7 +2686,7 @@ def _start_render_workflow():
                     result.progress["chunksCurrent"] = chunks_done + idx
                     result.progress["chunksTotal"] = result.chunks
                     chunk_wav = os.path.join(tmp_dir, "job%03d_chunk%05d.wav" % (job_index, idx))
-                    mode = _render_one(chunk_text, chunk_wav)
+                    mode = _render_one(chunk_text, chunk_wav, cancel_evt, result.progress, google_synth)
                     if mode:
                         result.mode = mode
                     if not os.path.isfile(chunk_wav):

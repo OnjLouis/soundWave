@@ -381,6 +381,9 @@ def _supports_setting(synth, setting_id: str) -> bool:
 
 def _discover_language_setting(synth):
     """Return the synth setting id and values for an exposed language selector."""
+    # Orpheus Native's availableLanguages is metadata, not a writable setting.
+    if getattr(synth, "name", "") == "orpheusNative":
+        return "", []
     candidates = []
     try:
         for setting in getattr(synth, "supportedSettings", ()) or ():
@@ -504,6 +507,8 @@ def _render_with_nvda_generic_capture(
     cancel_evt: Optional[threading.Event] = None,
     progress: Optional[Dict[str, Any]] = None,
     opts: Optional[Dict[str, Any]] = None,
+    *,
+    raw_text: bool = False,
 ) -> str:
     """Best-effort generic capture using NVDA's normal synth driver audio path.
 
@@ -573,10 +578,13 @@ def _render_with_nvda_generic_capture(
             return pocket_tts.render_to_wav(text, out_wav, synth, opts=opts, progress=progress, cancel_evt=cancel_evt)
         if opts:
             _apply_selector_options(synth, opts)
+            if synth_name == "orpheusNative":
+                for name, value in opts.get("orpheusSettings", {}).items():
+                    setattr(synth, name, value)
             for attr, default in (("rate", 50), ("pitch", 50), ("volume", 100)):
                 try:
                     if attr in opts and hasattr(synth, attr):
-                        value = opts[attr] if is_rehnuma else (opts[attr] or default)
+                        value = opts[attr] if is_rehnuma or synth_name == "orpheusNative" else (opts[attr] or default)
                         value = int(value)
                         setattr(synth, attr, max(0, min(100, value)) if attr == "volume" else value)
                 except Exception:
@@ -598,7 +606,7 @@ def _render_with_nvda_generic_capture(
         except Exception:
             if is_rehnuma:
                 raise
-        capture_text = _prepare_generic_capture_text(text, synth_name)
+        capture_text = text if raw_text else _prepare_generic_capture_text(text, synth_name)
         synth.speak([capture_text])
 
         fallback_quiet_seconds = max(8.0, min(30.0, len(text or "") / 1000.0))
@@ -827,6 +835,11 @@ def _render_with_bestspeech_offline(
 class GenericNvdaOptionsDialog(wx.Dialog):
     SAMPLE_TEXT = "This is a soundWave test."
 
+    def _selector_labels(self):
+        if self.synth_id == "orpheusNative":
+            return _("&Language:"), _("&Voice:")
+        return _("&Voice:"), _("Varia&nt:")
+
     def __init__(self, parent, synth_id: str, synth_label: str):
         super().__init__(
             parent,
@@ -883,9 +896,10 @@ class GenericNvdaOptionsDialog(wx.Dialog):
             self.modelChoice.Hide()
         self.languageLabel = wx.StaticText(panel, label=_("&Language:"))
         self.languageChoice = wx.Choice(panel)
-        self.voiceLabel = wx.StaticText(panel, label=_("&Voice:"))
+        voice_label, variant_label = self._selector_labels()
+        self.voiceLabel = wx.StaticText(panel, label=voice_label)
         self.voiceChoice = wx.Choice(panel)
-        self.variantLabel = wx.StaticText(panel, label=_("Varia&nt:"))
+        self.variantLabel = wx.StaticText(panel, label=variant_label)
         self.variantChoice = wx.Choice(panel)
         if self.is_prose2000:
             self.languageLabel.Hide()
@@ -920,6 +934,11 @@ class GenericNvdaOptionsDialog(wx.Dialog):
         grid.Add(wx.StaticText(panel, label=_("Vol&ume:")), 0, wx.ALIGN_CENTER_VERTICAL)
         self.volumeSpin = wx.SpinCtrl(panel, min=0, max=100, initial=int(_cfg_get(self.cfg_prefix + "_volume", _safe_getattr(self.synth, "volume", 100) or 100)))
         grid.Add(self.volumeSpin, 0, wx.EXPAND)
+
+        self.orpheusSettings = None
+        if self.synth_id == "orpheusNative":
+            from soundWave_lib.synths.orpheus_native import Settings
+            self.orpheusSettings = Settings(self, panel, grid)
 
         self.eosSpin = None
         if _supports_setting(self.synth, "eosThreshold"):
@@ -1051,7 +1070,10 @@ class GenericNvdaOptionsDialog(wx.Dialog):
                 self._append_choice(self.voiceChoice, label, "")
             for i, vi in enumerate(self.voices):
                 vid = voice_utils.voice_info_text(vi, "id", "ID", "identifier", "name") or str(i)
-                label = voice_utils.voice_choice_label(vi, fallback=f"Voice {i + 1}")
+                if getattr(self.synth, "name", "") == "orpheusNative":
+                    label = voice_utils.voice_info_text(vi, "displayName", "name") or vid
+                else:
+                    label = voice_utils.voice_choice_label(vi, fallback=f"Voice {i + 1}")
                 self._append_choice(self.voiceChoice, label, vid)
                 if saved and vid == saved:
                     selected = i
@@ -1274,6 +1296,10 @@ class GenericNvdaOptionsDialog(wx.Dialog):
             opts["eosThreshold"] = max(0, min(100, int(self.eosSpin.GetValue())))
         if self.flowStepsSpin is not None:
             opts["lsdSteps"] = max(1, min(10, int(self.flowStepsSpin.GetValue())))
+        if self.synth_id == "orpheusNative":
+            opts["languageLabel"] = opts["voiceLabel"]
+            opts["voiceLabel"] = opts["variantLabel"]
+            opts["orpheusSettings"] = self.orpheusSettings.options(persist)
         if self.rateBoostChk is not None:
             opts["rateBoost"] = bool(self.rateBoostChk.GetValue())
         if persist:

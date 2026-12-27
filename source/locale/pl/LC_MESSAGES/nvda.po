@@ -60,6 +60,178 @@ msgstr ""
 msgid "Help"
 msgstr "Pomoc"
 
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Word pause:"
+msgstr "Pauza między słowa&mi:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Phrase pau&se:"
+msgstr "Pauza między &frazami:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Intonation:"
+msgstr "&Intonacja:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&More Orpheus settings…"
+msgstr "Wię&cej ustawień Orpheusa…"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Orpheus Native settings"
+msgstr "Ustawienia Orpheus Native"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "S&kim reading:"
+msgstr "Czytanie p&obieżne:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Balance:"
+msgstr "&Balans:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "B&ass:"
+msgstr "B&asy:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Treble:"
+msgstr "Wysokie &tony:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "H&ead size:"
+msgstr "&Rozmiar głowy:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Voicing:"
+msgstr "&Dźwięczność:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Sample &rate:"
+msgstr "&Częstotliwość próbkowania:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Glottal pulse:"
+msgstr "Impuls &głośniowy:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Synthesis &method:"
+msgstr "&Metoda syntezy:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Spell all &words"
+msgstr "&Literuj wszystkie słowa"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Read numbers as &digits"
+msgstr "Czytaj liczb&y jako cyfry"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Speak spaces and sentence &punctuation"
+msgstr "Czytaj spacje i znaki &interpunkcyjne"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Speak s&ymbols"
+msgstr "Czytaj &symbole"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Use pronunciation e&xceptions"
+msgstr "&Używaj wyjątków wymowy"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Interpret &numbers, currency and dates"
+msgstr "I&nterpretuj liczby, waluty i daty"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Replace unsupported a&ccents"
+msgstr "&Zastępuj nieobsługiwane znaki diakrytyczne"
+
+#: source/soundWave_lib/main.py
+msgid "&Live mode…"
+msgstr "Tryb na ż&ywo…"
+
+#: source/soundWave_lib/live.py
+msgid "soundWave - Live mode"
+msgstr "soundWave - Tryb na żywo"
+
+#: source/soundWave_lib/live.py
+msgid "Te&xt:"
+msgstr "&Tekst:"
+
+#: source/soundWave_lib/live.py
+msgid "&Play"
+msgstr "O&dtwórz"
+
+#: source/soundWave_lib/live.py
+msgid "Play se&lection"
+msgstr "Odtwórz z&aznaczenie"
+
+#: source/soundWave_lib/live.py
+msgid "S&top"
+msgstr "Zat&rzymaj"
+
+#: source/soundWave_lib/live.py
+msgid "&Open text…"
+msgstr "&Otwórz tekst…"
+
+#: source/soundWave_lib/live.py
+msgid "&Save text…"
+msgstr "Zapi&sz tekst…"
+
+#: source/soundWave_lib/live.py
+msgid "&Render audio…"
+msgstr "R&enderuj dźwięk…"
+
+#: source/soundWave_lib/live.py
+msgid "Ready"
+msgstr "Gotowe"
+
+#: source/soundWave_lib/live.py
+msgid "&Close"
+msgstr "&Zamknij"
+
+#: source/soundWave_lib/live.py
+msgid "Select some text first."
+msgstr "Najpierw zaznacz tekst."
+
+#: source/soundWave_lib/live.py
+msgid "Enter some text first."
+msgstr "Najpierw wpisz tekst."
+
+#: source/soundWave_lib/live.py
+msgid "Live mode accepts up to {count} characters at once for this synthesizer. Select a shorter passage or use a normal render."
+msgstr "W trybie na żywo ten syntezator obsługuje jednorazowo do {count} znaków. Zaznacz krótszy fragment lub użyj zwykłego renderowania."
+
+#: source/soundWave_lib/live.py
+msgid "Playing…"
+msgstr "Odtwarzanie…"
+
+#: source/soundWave_lib/live.py
+msgid "The synthesizer returned no audio."
+msgstr "Syntezator nie wygenerował dźwięku."
+
+#: source/soundWave_lib/live.py
+msgid "Audio saved to {path}"
+msgstr "Zapisano dźwięk w {path}"
+
+#: source/soundWave_lib/live.py
+msgid "Save your text before continuing?"
+msgstr "Czy zapisać tekst przed kontynuowaniem?"
+
+#: source/soundWave_lib/live.py
+msgid "Save text"
+msgstr "Zapisz tekst"
+
+#: source/soundWave_lib/live.py
+msgid "Open text"
+msgstr "Otwórz tekst"
+
+#: source/soundWave_lib/live.py
+msgid "Text files (*.txt)|*.txt|All files (*.*)|*.*"
+msgstr "Pliki tekstowe (*.txt)|*.txt|Wszystkie pliki (*.*)|*.*"
+
+#: source/soundWave_lib/live.py
+msgid "Text saved."
+msgstr "Zapisano tekst."
+
 #: source/soundWave_lib/main.py:608
 msgid "&Help"
 msgstr "&Pomoc"

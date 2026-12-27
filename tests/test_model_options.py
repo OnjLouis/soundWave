@@ -106,6 +106,23 @@ class ModelOptionsTests(unittest.TestCase):
         self.assertEqual(setting, "voiceLanguage")
         self.assertEqual([item.id for item in values], ["all", "en_US"])
 
+    def test_orpheus_native_uses_voice_for_language_and_variant_for_speaker(self):
+        synth = types.SimpleNamespace(name="orpheusNative", supportedSettings=[info("voice"), info("variant")],
+            availableLanguages={"en_GB", "de_DE"},
+            availableVoices={"1": types.SimpleNamespace(id="1", displayName="U K English", language="en_GB")},
+            availableVariants={"0": types.SimpleNamespace(id="0", displayName="Brad")}, voice="1", variant="0")
+        self.assertEqual(self.ns["_discover_language_setting"](synth), ("", []))
+        dialog = self.dialog()
+        dialog.synth = synth
+        dialog.synth_id = synth.name
+        self.assertEqual(dialog._selector_labels(), ("&Language:", "&Voice:"))
+        dialog._populate_voices()
+        dialog._populate_variants()
+        self.assertEqual(dialog.voiceChoice.items, [("U K English", "1")])
+        self.assertEqual(dialog.variantChoice.items, [("Brad", "0")])
+        dialog.synth_id = "other"
+        self.assertEqual(dialog._selector_labels(), ("&Voice:", "Varia&nt:"))
+
     def test_model_discovery_requires_an_advertised_selector(self):
         self.assertEqual(self.ns["_discover_model_setting"](Synth())[0], "model")
         synth = Synth()

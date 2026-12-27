@@ -10,6 +10,14 @@ soundWave is an NVDA add-on that renders text to an audio file using installed s
 4. Configure the synthesizer and use `Test` to preview settings.
 5. Choose an output file and render.
 
+## Live Mode
+
+Choose a synthesizer, then press Alt+L instead of OK. Set the voice and press OK. In the editor, Ctrl+Enter plays the text, Ctrl+Shift+Enter plays a selection, and Enter inserts a line break. Escape stops playback. Use Ctrl+O to open text, Ctrl+S to save it, and Ctrl+R to render the full text to audio.
+
+Live mode skips NVDA's usual symbol processing and SoundWave's blank-line cleanup. The synthesizer can still apply its own rules. Use normal rendering for long documents and legacy Orpheus.
+
+For Orpheus Native, adjust Word pause, Phrase pause and Intonation in the voice dialog. More Orpheus settings includes the other synth ring controls. SoundWave remembers these separately from your screen reader.
+
 ## Features
 
 - Render clipboard text, text files, folders of text files, or typed text.
@@ -30,6 +38,8 @@ soundWave is an NVDA add-on that renders text to an audio file using installed s
 - Ukrainian help: [Довідка soundWave](source/doc/uk/readme.html)
 
 ## Changes
+
+- 1.3.1: Added Live mode, corrected the Language and Voice selectors for Orpheus Native and added its speech settings. Previews now use NVDA's selected output device.
 
 - 1.2.21: Added the Ukrainian interface and manual. Thanks to [George-br](https://github.com/OnjLouis/soundWave/pull/20) for the translation. F1 and the Help button now open the manual in NVDA's language when available, with English as the fallback.
 

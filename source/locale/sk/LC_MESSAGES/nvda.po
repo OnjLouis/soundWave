@@ -62,6 +62,178 @@ msgstr ""
 msgid "Help"
 msgstr "Pomocník"
 
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Word pause:"
+msgstr "Pau&za medzi slovami:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Phrase pau&se:"
+msgstr "Pauza medzi &frázami:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Intonation:"
+msgstr "&Intonácia:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&More Orpheus settings…"
+msgstr "Ďa&lšie nastavenia Orphea…"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Orpheus Native settings"
+msgstr "Nastavenia Orpheus Native"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "S&kim reading:"
+msgstr "&Letmé čítanie:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Balance:"
+msgstr "&Vyváženie:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "B&ass:"
+msgstr "&Basy:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Treble:"
+msgstr "Vý&šky:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "H&ead size:"
+msgstr "V&eľkosť hlavy:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Voicing:"
+msgstr "&Znelosť:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Sample &rate:"
+msgstr "Vzorkovacia &frekvencia:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "&Glottal pulse:"
+msgstr "&Hlasivkový impulz:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Synthesis &method:"
+msgstr "&Metóda syntézy:"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Spell all &words"
+msgstr "Hlá&skovať všetky slová"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Read numbers as &digits"
+msgstr "Čítať čísla po čísl&iciach"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Speak spaces and sentence &punctuation"
+msgstr "Čítať medzery a inter&punkciu"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Speak s&ymbols"
+msgstr "Čítať s&ymboly"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Use pronunciation e&xceptions"
+msgstr "Použiť výnim&ky výslovnosti"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Interpret &numbers, currency and dates"
+msgstr "I&nterpretovať čísla, meny a dátumy"
+
+#: source/soundWave_lib/synths/orpheus_native.py
+msgid "Replace unsupported a&ccents"
+msgstr "Nahradiť nepodporovanú di&akritiku"
+
+#: source/soundWave_lib/main.py
+msgid "&Live mode…"
+msgstr "Režim naži&vo…"
+
+#: source/soundWave_lib/live.py
+msgid "soundWave - Live mode"
+msgstr "soundWave - Režim naživo"
+
+#: source/soundWave_lib/live.py
+msgid "Te&xt:"
+msgstr "&Text:"
+
+#: source/soundWave_lib/live.py
+msgid "&Play"
+msgstr "Pre&hrať"
+
+#: source/soundWave_lib/live.py
+msgid "Play se&lection"
+msgstr "Prehrať vý&ber"
+
+#: source/soundWave_lib/live.py
+msgid "S&top"
+msgstr "Za&staviť"
+
+#: source/soundWave_lib/live.py
+msgid "&Open text…"
+msgstr "&Otvoriť text…"
+
+#: source/soundWave_lib/live.py
+msgid "&Save text…"
+msgstr "&Uložiť text…"
+
+#: source/soundWave_lib/live.py
+msgid "&Render audio…"
+msgstr "&Vykresliť zvuk…"
+
+#: source/soundWave_lib/live.py
+msgid "Ready"
+msgstr "Pripravené"
+
+#: source/soundWave_lib/live.py
+msgid "&Close"
+msgstr "&Zavrieť"
+
+#: source/soundWave_lib/live.py
+msgid "Select some text first."
+msgstr "Najprv vyberte text."
+
+#: source/soundWave_lib/live.py
+msgid "Enter some text first."
+msgstr "Najprv zadajte text."
+
+#: source/soundWave_lib/live.py
+msgid "Live mode accepts up to {count} characters at once for this synthesizer. Select a shorter passage or use a normal render."
+msgstr "V režime naživo tento syntetizátor spracuje naraz najviac {count} znakov. Vyberte kratšiu časť alebo použite bežné vykresľovanie."
+
+#: source/soundWave_lib/live.py
+msgid "Playing…"
+msgstr "Prehráva sa…"
+
+#: source/soundWave_lib/live.py
+msgid "The synthesizer returned no audio."
+msgstr "Syntetizátor nevytvoril zvuk."
+
+#: source/soundWave_lib/live.py
+msgid "Audio saved to {path}"
+msgstr "Zvuk uložený do {path}"
+
+#: source/soundWave_lib/live.py
+msgid "Save your text before continuing?"
+msgstr "Uložiť text pred pokračovaním?"
+
+#: source/soundWave_lib/live.py
+msgid "Save text"
+msgstr "Uložiť text"
+
+#: source/soundWave_lib/live.py
+msgid "Open text"
+msgstr "Otvoriť text"
+
+#: source/soundWave_lib/live.py
+msgid "Text files (*.txt)|*.txt|All files (*.*)|*.*"
+msgstr "Textové súbory (*.txt)|*.txt|Všetky súbory (*.*)|*.*"
+
+#: source/soundWave_lib/live.py
+msgid "Text saved."
+msgstr "Text bol uložený."
+
 #: source/soundWave_lib/main.py:608
 msgid "&Help"
 msgstr "&Pomocník"

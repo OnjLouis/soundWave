@@ -44,6 +44,12 @@ In the soundWave panel inside NVDA Settings, tab to the Help button or press <sp
 Dialog controls include keyboard accelerators where practical, such as <span class="kbd">Alt</span>+<span class="kbd">T</span> for Test.
 </p>
 
+<h2>Live mode</h2>
+<p>Choose a synthesizer, then select <strong>Live mode</strong> (Alt+L) instead of OK. Set the voice and press OK. Type or paste text in the editor. Enter starts a new line.</p>
+<p>Ctrl+Enter plays everything. Ctrl+Shift+Enter plays only the selected text. Escape stops playback. When idle, Escape closes the editor.</p>
+<p>Ctrl+O opens text and Ctrl+S saves it. Ctrl+R renders the whole editor to audio without closing it. If the last preview matches the full text, SoundWave saves that take rather than asking the voice to repeat it.</p>
+<p>SoundWave sends one passage without NVDA’s usual symbol processing or SoundWave’s blank-line cleanup. Synthesizers still apply their own rules. For long documents, use normal rendering. Live mode is available for Orpheus Native, but not legacy Orpheus.</p>
+
 <h2>Input and output</h2>
 
 <ul>
@@ -278,6 +284,13 @@ soundWave uses NVDA's add-on update channel for store-compatible updates.
 </p>
 
 <h2>Changes</h2>
+
+<h3>1.3.1</h3>
+<ul>
+  <li>Orpheus Native: lower Phrase pause to shorten gaps between phrases, or Word pause for gaps between words. Zero is the minimum. Intonation is beside them. More Orpheus settings contains the remaining synth ring controls. SoundWave remembers its own values without changing NVDA’s speech.</li>
+  <li>Added Live mode to play, edit and save text and audio. Orpheus Native now has just two selectors: Language and Voice.</li>
+  <li>Voice previews now play through the output device selected in NVDA's Audio settings.</li>
+</ul>
 
 <h3>1.2.21</h3>
 <ul>

@@ -10,6 +10,7 @@ import threading
 import time
 import types
 import unittest
+from unittest.mock import Mock, patch
 import wave
 import weakref
 
@@ -50,6 +51,29 @@ class Notification:
             callback(**kwargs)
 
 
+class PreviewRoutingTests(unittest.TestCase):
+    def test_preview_uses_nvda_file_playback(self):
+        source = SOURCE.parents[1] / "main.py"
+        node = next(n for n in ast.parse(source.read_text(encoding="utf-8-sig")).body
+                    if isinstance(n, ast.FunctionDef) and n.name == "_play_wav")
+        play = Mock()
+        fallback = Mock(SND_FILENAME=1, SND_ASYNC=2)
+        env = dict(os=os, wave=wave, nvwave=types.SimpleNamespace(playWaveFile=play))
+        exec(compile(ast.Module(body=[node], type_ignores=[]), str(source), "exec"), env)
+        with tempfile.TemporaryDirectory() as folder, patch.dict(sys.modules, {"winsound": fallback}):
+            path = str(Path(folder) / "preview.wav")
+            with wave.open(path, "wb") as output:
+                output.setparams((1, 2, 16000, 0, "NONE", ""))
+                output.writeframes(bytes(64))
+            self.assertEqual(env["_play_wav"](path), "nvwave")
+            play.assert_called_once_with(path, asynchronous=True)
+            fallback.PlaySound.assert_not_called()
+            self.assertEqual(env["_play_wav"](path + ".missing"), "none")
+            play.side_effect = OSError("Device unavailable")
+            self.assertEqual(env["_play_wav"](path), "winsound")
+            fallback.PlaySound.assert_called_once_with(path, 3)
+
+
 class CaptureRoutingTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory(dir=os.environ.get('SOUNDWAVE_TEST_TEMP'))
@@ -82,6 +106,7 @@ class CaptureRoutingTests(unittest.TestCase):
                         raise RuntimeError('Fixture constructor timed out')
 
             def speak(self, sequence):
+                self.sequence = sequence
                 self.worker = threading.Thread(target=self.generate)
                 self.worker.start()
 
@@ -127,6 +152,29 @@ class CaptureRoutingTests(unittest.TestCase):
         exec(compile(module, str(SOURCE), 'exec'), self.namespace)
         self.render_thread = None
         self.addCleanup(self.finish_render)
+
+    def test_live_input_reaches_driver_in_one_piece_without_substitutions(self):
+        self.finish.set()
+        self.namespace['_prepare_generic_capture_text'] = Mock(return_value='modified')
+        original = "  [[rate 80]]\n\n\t@{!} +\u00a0  "
+        self.namespace['_render_with_nvda_generic_capture'](
+            original, self.output, 'orpheusNative', raw_text=True)
+        self.assertEqual(self.capture.sequence, [original])
+        self.namespace['_prepare_generic_capture_text'].assert_not_called()
+
+    def test_orpheus_controls_reach_render_and_live_without_losing_zero(self):
+        self.finish.set()
+        self.namespace["_apply_selector_options"] = lambda *args: None
+        self.Driver.rate = self.Driver.pitch = self.Driver.volume = 50
+        self.Driver.wordPauseAmount = self.Driver.phrasePauseAmount = 12
+        self.Driver.exceptions = True
+        values = {"wordPauseAmount": 0, "phrasePauseAmount": 3, "exceptions": False}
+        for live in (False, True):
+            self.namespace["_render_with_nvda_generic_capture"](
+                "One. Two.", self.output, "orpheusNative", raw_text=live,
+                opts={"rate": 0, "pitch": 0, "volume": 0, "orpheusSettings": values})
+            for name, value in dict(values, rate=0, pitch=0, volume=0).items():
+                self.assertEqual(getattr(self.capture, name), value)
 
     def rehnuma_driver(self, mode='normal'):
         case = self
